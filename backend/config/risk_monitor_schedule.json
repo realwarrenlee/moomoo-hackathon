@@ -1,5 +1,8 @@
 {
   "timezone": "America/New_York",
+  "session_closes": {
+    "2026-11-27": "13:00"
+  },
   "windows": {
     "reconcile": {"start": "09:45", "end": "10:30"},
     "midday": {"start": "12:00", "end": "13:00"},

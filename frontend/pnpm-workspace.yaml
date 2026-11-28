@@ -1,3 +1,10 @@
 ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
+
+# Narrow production security patches; keep major-version API changes out.
+overrides:
+  '@babel/core@<7.29.6': '7.29.6'
+  'browserslist@<4.28.7': '4.28.7'
+  'baseline-browser-mapping@>=2.0.0 <2.11.0': '2.11.0'
+  'source-map-js@>=1.0.0 <1.2.2': '1.2.2'

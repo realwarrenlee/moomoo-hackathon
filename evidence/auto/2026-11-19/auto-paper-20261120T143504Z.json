@@ -1,0 +1,28 @@
+{
+  "schema_version": "1",
+  "mode": "AUTO_PAPER_EXECUTION",
+  "status": "COMPLETED",
+  "executed_at_utc": "2026-11-20T14:35:04.578023+00:00",
+  "session": "2026-11-19",
+  "policy_version": "risk-v3",
+  "exposure_tier": "WEAK",
+  "target_exposure_fraction": "-0.10",
+  "market_state": "BEARISH",
+  "target_symbol": "SH",
+  "action": "BUY",
+  "decision_reason": "BEARISH target SH; buy 288 shares (WEAK tier target of -10% effective exposure).",
+  "submission_performed": true,
+  "symbol": "SH",
+  "requested_quantity": 288,
+  "proposal_id": "spy-directional-risk-v3-2026-11-19-SH-BUY",
+  "policy_decision": "APPROVE",
+  "policy_rules": [],
+  "outcome": "ACKNOWLEDGED",
+  "order": {
+    "client_order_key": "mootrade-b31b2238d4e20ddb20bf9e2a12ed5b086d9cc36ee9d25c6bde3b5d8138e6640c",
+    "broker_order_id": "3120451",
+    "status": "ACKNOWLEDGED",
+    "fills": []
+  },
+  "reconciled": true
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "1",
+  "mode": "RISK_MONITOR",
+  "window": "reconcile",
+  "checked_at_utc": "2026-11-27T14:45:03.239052+00:00",
+  "session": "2026-11-27",
+  "order_writes_enabled": false,
+  "policy_version": "risk-v3",
+  "status": "COMPLETED",
+  "account": {
+    "equity": "99831.63",
+    "day_start_equity": "99909.39",
+    "cash": "89956.11",
+    "drawdown": "0.0007783052223619821920642293983",
+    "positions": [
+      {
+        "symbol": "SH",
+        "quantity": 288,
+        "market_value": "9875.52"
+      }
+    ],
+    "open_orders": 0
+  },
+  "breaches": [],
+  "kill_switch": {
+    "engaged": false,
+    "reason": null
+  },
+  "reconciliation": {
+    "attempted": 0,
+    "resolved": 0
+  }
+}

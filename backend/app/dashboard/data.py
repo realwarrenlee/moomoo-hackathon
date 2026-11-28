@@ -60,7 +60,7 @@ RISK_V3_LIMITS = {
     "max_daily_drawdown_pct": 2.0,
 }
 COMPETITION_START = date(2026, 11, 17)
-COMPETITION_END = date(2026, 11, 30)
+COMPETITION_END = date(2026, 11, 27)
 COMPETITION_TRADING_DAYS = [
     "2026-11-17",
     "2026-11-18",
@@ -70,7 +70,6 @@ COMPETITION_TRADING_DAYS = [
     "2026-11-24",
     "2026-11-25",
     "2026-11-27",
-    "2026-11-30",
 ]
 
 
@@ -687,7 +686,7 @@ class DashboardService:
             "mode": "PAPER",
             "read_only": True,
             "notice": (
-                "Competition-period evidence only (17 Nov to 30 Nov 2026): "
+                "Competition-period evidence only (17 Nov to 27 Nov 2026): "
                 "broker-observed day-start equity and completed Moomoo daily bars. "
                 "No backtest data is shown."
             ),

@@ -4,6 +4,9 @@ export type Tone = "neutral" | "positive" | "warning" | "danger" | "info"
 
 export type Provenance =
   | "LIVE_BROKER_READ"
+  | "RECORDED_REAL_BROKER_READ"
+  | "RECORDED_CONTROLS"
+  | "RECORDED_LEDGER"
   | "HISTORICAL_BACKTEST"
   | "HISTORICAL_QODER_RUN"
   | "CURRENT_MARKET_READ_ONLY"
@@ -12,6 +15,7 @@ export type Provenance =
   | "LOCAL_CONTROLS"
 
 export type ApiState =
+  | "RECORDED_PAPER"
   | "LIVE"
   | "STALE"
   | "PARTIAL"
@@ -609,6 +613,7 @@ export const RISK_RULES: Record<string, string> = {
   R016: "Minimum exposure floor",
   R017: "Maximum effective exposure",
   R018: "Declared target consistency",
+  R019: "Competition concentration cap",
 }
 
 // Retired checks remain readable in recorded preflight and audit evidence only.

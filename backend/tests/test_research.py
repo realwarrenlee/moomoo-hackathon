@@ -676,10 +676,10 @@ def test_backtest_resizes_at_next_open_and_accounts_for_the_whole_episode():
         {},
     )
     result = simulate_strategy(history, STRATEGY, cost_bps=Decimal("0"))
-    # Enter 98 at 102 (WEAK 10%); top up 287 at 104 (MODERATE trend-confirmed
-    # 40% cap, 385 total); reduce 288 at 102 (WEAK again); liquidate 97 at 102.
+    # Enter 98 at 102 (WEAK 10%); top up 286 at 104 (MODERATE trend-confirmed
+    # fixed $40k cap, 384 total); reduce 287 at 102 (WEAK again); liquidate 97 at 102.
     assert tuple(value for _, value in result.equity_curve) == tuple(
-        map(Decimal, ("100000", "100196", "99426", "99426", "99426"))
+        map(Decimal, ("100000", "100196", "99428", "99428", "99428"))
     )
     assert result.signals == 1
     assert len(result.trades) == 1
@@ -687,9 +687,9 @@ def test_backtest_resizes_at_next_open_and_accounts_for_the_whole_episode():
     trade = result.trades[0]
     assert trade.entry_date == history.session_dates()[51]
     assert trade.exit_date == history.session_dates()[54]
-    assert trade.entry_price == Decimal("39844") / 385
+    assert trade.entry_price == Decimal("39740") / 384
     assert trade.exit_price == Decimal("102")
-    assert trade.return_pct == pytest.approx(float(Decimal("39270") / Decimal("39844") - 1))
+    assert trade.return_pct == pytest.approx(float(Decimal("39168") / Decimal("39740") - 1))
 
 
 def test_backtest_reversal_waits_for_an_exit_and_later_decision():

@@ -1,0 +1,18 @@
+{
+  "captured_at_utc": "2026-11-27T01:52:46.6532023Z",
+  "verification_level": "LOCAL_TASK_SCHEDULER_CONFIGURATION",
+  "task_name": "MooTrade Risk Monitor",
+  "state": "Ready",
+  "trigger_count": 8,
+  "start_boundaries": [
+    "2026-11-27T21:45:00+08:00",
+    "2026-11-27T22:45:00+08:00",
+    "2026-11-28T00:00:00+08:00",
+    "2026-11-28T01:00:00+08:00",
+    "2026-11-28T03:45:00+08:00",
+    "2026-11-28T04:45:00+08:00",
+    "2026-11-28T00:45:00+08:00",
+    "2026-11-28T01:45:00+08:00"
+  ],
+  "note": "Read-only monitor registration updated; order scheduler and owner activation were not changed."
+}

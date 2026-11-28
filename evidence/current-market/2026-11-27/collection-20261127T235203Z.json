@@ -1,0 +1,92 @@
+{
+  "mode": "post-close",
+  "provenance": "CURRENT_MARKET_READ_ONLY",
+  "collected_at_utc": "2026-11-27T23:52:03.055367+00:00",
+  "us_eastern_time": "2026-11-27T18:52:03.055367-05:00",
+  "quotes": [
+    {
+      "symbol": "SPY",
+      "price": "728.32",
+      "data_time_utc": "2026-11-27T18:00:00+00:00",
+      "age_seconds": 21123.1,
+      "sec_status": "NORMAL",
+      "suspended": false,
+      "market_state": "AFTER_HOURS_END",
+      "regular_session_open": false,
+      "provenance": "LIVE_BROKER_READ"
+    },
+    {
+      "symbol": "SH",
+      "price": "34.01",
+      "data_time_utc": "2026-11-27T17:59:59.803000+00:00",
+      "age_seconds": 21123.3,
+      "sec_status": "NORMAL",
+      "suspended": false,
+      "market_state": "AFTER_HOURS_END",
+      "regular_session_open": false,
+      "provenance": "LIVE_BROKER_READ"
+    }
+  ],
+  "account": {
+    "masked_id": "****0101",
+    "equity": "99750.99",
+    "cash": "89956.11",
+    "buying_power": "89956.11",
+    "day_start_equity": "99909.39",
+    "positions_count": 1,
+    "open_orders_count": 0,
+    "reconciled": true,
+    "unknown_orders": 0,
+    "as_of_utc": "2026-11-27T23:52:05.599570+00:00",
+    "age_seconds": 0.0,
+    "provenance": "LIVE_BROKER_READ"
+  },
+  "positions": [
+    {
+      "symbol": "SH",
+      "quantity": 288,
+      "market_value": "9794.88"
+    }
+  ],
+  "orders": {
+    "today_count": 0,
+    "history_count": 3,
+    "open_count": 0
+  },
+  "history": {
+    "path": "evidence\\current-market\\2026-11-27\\daily-bars.json",
+    "source": {
+      "provider": "Moomoo REST history-kline",
+      "endpoint": "/api/v1.0/quote/{code}/history-kline",
+      "arguments": {
+        "ktype": 2,
+        "autype": 1,
+        "extended_time": 0,
+        "num": 370
+      },
+      "fetched_at_utc": "2026-11-27T23:52:01.584359+00:00",
+      "last_completed_session": "20261127",
+      "note": "Read-only completed daily bars fetched from the documented Moomoo REST history-kline endpoint. No account identifiers or credentials are included."
+    },
+    "window": "post-close",
+    "today_session_et": "2026-11-27",
+    "last_completed_session": "2026-11-27",
+    "today_bar_available": true,
+    "expected_previous_session": "2026-11-26",
+    "bars_per_symbol": {
+      "SPY": 370,
+      "SH": 370
+    },
+    "fetch_age_hours": 0.0,
+    "complete": true
+  },
+  "validations": {
+    "account_verified_paper": true,
+    "account_reconciled": true,
+    "account_age_seconds": 0.0,
+    "regular_session_required": false,
+    "quotes_collected": 2,
+    "history_complete": true,
+    "order_writes_enabled": false
+  }
+}

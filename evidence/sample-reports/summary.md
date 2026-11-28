@@ -1,18 +1,18 @@
 # MooTrade evidence summary (generated)
 
-- Generated at (UTC): 2026-11-19T01:47:03+00:00
+- Generated at (UTC): 2026-11-20T14:53:39+00:00
 - Mode: `PAPER`. Sections below derive only from local artifacts already committed under `evidence/` and `data/`.
 - Provenance: ledger rows are `LOCAL_LEDGER`; Qoder runs are genuine cloud sessions; bar snapshots, preflights and execution records are real read-only provider evidence; research studies are `HISTORICAL` and never paper-account performance.
 - No credentials, fingerprints or full account identifiers appear in this report.
 
 ## Ledger and safety state
 
-- Audit events: 101
-  QODER_TOOL_RESULT=15; POLICY_APPROVED=13; PROPOSAL_CREATED=13; EXECUTION_BLOCKED=11; POLICY_REJECTED=11; QODER_RUN_STARTED=11; QODER_RUN_COMPLETED=9; RECONCILIATION_MISMATCH=6; AUTO_PAPER_ACTIVATED=2; ORDER_ACKNOWLEDGED=2; ORDER_SUBMISSION_STARTED=2; RECONCILIATION_OK=2; RISK_MONITOR_RESULT=2; AGENT_ERROR=1; LEDGER_REPAIR=1
-- Order submissions: 2 (UNKNOWN: 0)
-- Durable first-order approvals: 2
+- Audit events: 160
+  QODER_TOOL_RESULT=23; POLICY_APPROVED=19; PROPOSAL_CREATED=19; QODER_RUN_STARTED=15; RECONCILIATION_MISMATCH=14; QODER_RUN_COMPLETED=12; EXECUTION_BLOCKED=11; POLICY_REJECTED=11; ORDER_SUBMISSION_STARTED=8; ORDER_UNKNOWN=5; UNKNOWN_RESOLVED=5; RISK_MONITOR_RESULT=4; AUTO_PAPER_ACTIVATED=3; ORDER_ACKNOWLEDGED=3; RECONCILIATION_OK=3; AGENT_ERROR=1; APPROVAL_SUPERSEDED=1; AUTO_PAPER_DECISION=1; AUTO_PAPER_EXECUTION_RUN=1; LEDGER_REPAIR=1
+- Order submissions: 8 (UNKNOWN: 0)
+- Durable first-order approvals: 8
 - Kill switch: disengaged
-- Equity baseline days recorded: 3
+- Equity baseline days recorded: 4
 
 ## Qoder Cloud Agent runs
 
@@ -20,14 +20,17 @@
 |---|---|---|---|---|---|
 | `qoder-05d6227e-7069-47d3-97b9-d56032d87614` | HISTORICAL_DRY_RUN | directional-event-v2 | COMPLETED | HISTORICAL_POLICY_APPROVAL | 2026-11-18 05:58 |
 | `qoder-08ac0d92-8f55-475a-a348-6b5e50d72e66` | CURRENT_MARKET_READ_ONLY | momentum-v1 | COMPLETED | NO_TRADE | 2026-11-17 15:54 |
+| `qoder-0f52e80a-8eab-486e-8056-d947b83eff8a` | CURRENT_MARKET_READ_ONLY | spy-directional | COMPLETED | POLICY_REJECTED | 2026-11-19 15:29 |
 | `qoder-12bd7001-ee8a-4d65-b94e-7c3075140b32` | CURRENT_MARKET_READ_ONLY | spy-directional | COMPLETED | POLICY_REJECTED | 2026-11-18 15:51 |
 | `qoder-328aefff-7dde-4a98-ac76-99b3e0e33728` | CURRENT_MARKET_READ_ONLY | spy-directional | COMPLETED | POLICY_REJECTED | 2026-11-18 06:56 |
+| `qoder-4e73fe0c-6d70-4722-84ac-aaf0f9dc1b3e` | CURRENT_MARKET_READ_ONLY | spy-directional | COMPLETED | POLICY_REJECTED | 2026-11-19 14:55 |
 | `qoder-5abed69d-8fbc-4342-a51f-e46814f3941c` | HISTORICAL_DRY_RUN | momentum-v1 | COMPLETED | NO_TRADE | 2026-11-17 11:32 |
 | `qoder-62b08de4-d64f-43ab-b044-fe781eae393e` | HISTORICAL_DRY_RUN | directional-event-v2 | COMPLETED | HISTORICAL_POLICY_APPROVAL | 2026-11-18 05:59 |
 | `qoder-6316a9da-02c9-49ec-982e-2366d1ca20b2` | CURRENT_MARKET_READ_ONLY | spy-directional | COMPLETED | POLICY_REJECTED | 2026-11-19 01:45 |
 | `qoder-83bc0a47-e238-4672-a5cc-42e8080180ce` | CURRENT_MARKET_READ_ONLY | momentum-v1 | COMPLETED | NO_TRADE | 2026-11-18 01:11 |
 | `qoder-b5802072-58a5-42b1-b935-5c7942ed8946` | HISTORICAL_DRY_RUN | directional-event-v2 | AGENT_ERROR | NO_TRADE | 2026-11-18 05:56 |
 | `qoder-bc9eb9e3-8b3f-46f8-9f20-8f2eb94f541a` | CURRENT_MARKET_READ_ONLY | momentum-v1 | COMPLETED | NO_TRADE | 2026-11-17 15:54 |
+| `qoder-e941874f-cf97-4cce-a479-f238d767ba14` | CURRENT_MARKET_READ_ONLY | spy-directional | COMPLETED | POLICY_REJECTED | 2026-11-20 01:52 |
 
 ## Read-only preflights
 
@@ -48,20 +51,20 @@
 
 ## Current-market daily bars
 
-- Latest snapshot: `evidence/current-market/2026-11-18/daily-bars.json`
-  bars per symbol: SH=370, SPXU=370, SPY=370, UPRO=370
+- Latest snapshot: `evidence/current-market/2026-11-19/daily-bars.json`
+  bars per symbol: SH=370, SPY=370
 
 ## Local scheduler
 
-- Scheduler run history entries: 4
-  2026-11-17 | COMPLETED | NO_TRADE | writes=False | catch_up=True
+- Scheduler run history entries: 5
   2026-11-18 | ABANDONED | not available | writes=False | catch_up=True
   2026-11-18 | COMPLETED | POLICY_REJECTED | writes=False | catch_up=True
-- Scheduler event lines: 8
+  2026-11-19 | RUNNING | not available | writes=False | catch_up=True
+- Scheduler event lines: 9
 
 ## Broker-confirmed orders and fills
 
-- Broker-confirmed orders/fills: 2 fill/acknowledgement events, 2 submission records. Inspect the ledger for details.
+- Broker-confirmed orders/fills: 3 fill/acknowledgement events, 8 submission records. Inspect the ledger for details.
 
 ## Historical research (HISTORICAL, not paper performance)
 
@@ -76,5 +79,5 @@
 
 ## Missing or pending evidence
 
-- First autonomous strategy paper order: pending. The two QQQ broker-confirmed fills are diagnostics; UPRO/SPXU acceptance orders and the first strategy order remain pending. No paper-account performance is reported until then.
+- First autonomous strategy paper order: filled. Broker order `3120451` (BUY 288 SH, average US$34.84) filled on 20 November 2026 and reconciled by the scheduled risk monitor; the executor report recorded `ACKNOWLEDGED` before the separate read-only fill confirmation. Still not demonstrated: an autonomous SELL, a SPY fill or a completed strategy round trip. No paper-account performance is reported until then.
 - Account-exclusive `trade:write` scope: unverified (see `docs/integrations.md`).

@@ -9,7 +9,7 @@
       "extended_time": 0,
       "num": 370
     },
-    "fetched_at_utc": "2026-11-20T01:51:25.892691+00:00",
+    "fetched_at_utc": "2026-11-20T20:20:10.552921+00:00",
     "last_completed_session": "20261119",
     "note": "Read-only completed daily bars fetched from the documented Moomoo REST history-kline endpoint. No account identifiers or credentials are included."
   },

@@ -464,6 +464,41 @@ def test_entry_at_the_competition_concentration_cap_is_approved(
     assert decision.approved_quantity == 400
 
 
+def test_gains_do_not_raise_the_initial_assets_concentration_cap(
+    risk_gate, proposal, account, quote, control, now
+):
+    account = account.model_copy(update={
+        "equity": Decimal("120000"), "day_start_equity": Decimal("120000"),
+        "peak_equity": Decimal("120000"), "cash": Decimal("120000"),
+        "buying_power": Decimal("120000"),
+    })
+    proposal = proposal.model_copy(update={"requested_quantity": 450})
+    decision = risk_gate.evaluate(proposal, account, quote, control, now)
+    assert "R019" in rule_ids(decision)
+    assert decision.approved_quantity == 0
+
+
+def test_losses_keep_the_stricter_current_equity_cap(
+    risk_gate, proposal, account, quote, control, now
+):
+    account = account.model_copy(update={
+        "equity": Decimal("90000"), "day_start_equity": Decimal("90000"),
+        "cash": Decimal("90000"), "buying_power": Decimal("90000"),
+    })
+    proposal = proposal.model_copy(update={"requested_quantity": 380})
+    decision = risk_gate.evaluate(proposal, account, quote, control, now)
+    assert "R019" in rule_ids(decision)
+
+
+def test_research_sizing_obeys_initial_assets_cap(account):
+    from app.research.strategy import _competition_capped_quantity
+
+    gained = account.model_copy(update={"equity": Decimal("120000")})
+    lost = account.model_copy(update={"equity": Decimal("90000")})
+    assert _competition_capped_quantity(gained, 480, Decimal("100")) == 400
+    assert _competition_capped_quantity(lost, 400, Decimal("100")) == 360
+
+
 def test_buy_above_the_cap_with_an_existing_holding_is_rejected(
     risk_gate, proposal, account, quote, control, now
 ):

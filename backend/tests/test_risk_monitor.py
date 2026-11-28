@@ -122,6 +122,35 @@ def test_due_window_uses_new_york_wall_clock():
     assert risk_monitor._due_window(datetime(2026, 11, 18, 8, 0, tzinfo=NY), windows) is None
 
 
+def test_shortened_session_pre_close_runs_before_one_pm(tmp_path, monkeypatch):
+    config_path = _config(tmp_path)
+    config = json.loads(config_path.read_text())
+    config["session_closes"] = {"2026-11-27": "13:00"}
+    config_path.write_text(json.dumps(config))
+    calls = []
+    monkeypatch.setattr(risk_monitor, "_history_feed", lambda: FakeFeed((date(2026, 11, 27),)))
+    monkeypatch.setattr(risk_monitor, "_execute", lambda window, session, output_dir: (
+        calls.append(window) or {"exit_code": 0, "status": "COMPLETED"}
+    ))
+    event = risk_monitor.run_once(
+        datetime(2026, 11, 27, 12, 45, tzinfo=NY),
+        config_path=config_path, state_path=tmp_path / "state.json",
+    )
+    assert event["status"] == "COMPLETED"
+    assert calls == ["pre_close"]
+    after_close = risk_monitor.run_once(
+        datetime(2026, 11, 27, 15, 45, tzinfo=NY),
+        config_path=config_path, state_path=tmp_path / "state.json",
+    )
+    assert after_close["status"] == "SKIPPED_NOT_IN_WINDOW"
+
+
+def test_invalid_session_close_fails_closed():
+    config = {"windows": WINDOWS, "session_closes": {"2026-11-27": "17:00"}}
+    with pytest.raises(ScheduleError):
+        risk_monitor._parse_windows(config, date(2026, 11, 27))
+
+
 def test_config_rejects_missing_windows_and_bad_times(tmp_path):
     with pytest.raises(ScheduleError):
         risk_monitor._parse_windows(json.loads(_config(tmp_path, windows={}).read_text()))

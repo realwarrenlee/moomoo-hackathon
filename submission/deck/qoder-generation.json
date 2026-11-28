@@ -1,0 +1,11 @@
+{
+  "session_id": "sess_00wpqhixr4e81nx5if6c",
+  "status": "COMPLETED",
+  "mode": "SUBMISSION_WRITING_READ_ONLY",
+  "resources": [],
+  "vault_ids": [],
+  "broker_calls": false,
+  "output": "qoder-slides.json",
+  "note": "Qoder-authored draft. Codex reviewed provenance, shortened the slide copy and designed the final 10-slide PDF. The owner requested removal of the previous Markdown deck.",
+  "final_output": "mootrade.pdf"
+}

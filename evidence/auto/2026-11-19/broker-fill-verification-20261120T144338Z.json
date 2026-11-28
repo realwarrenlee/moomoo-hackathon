@@ -1,0 +1,56 @@
+{
+  "schema_version": "1",
+  "mode": "PAPER",
+  "verification_level": "REAL_MOOMOO_ACCOUNT_READ",
+  "source_command": "python -m app.cli moomoo-read",
+  "rest_read_only": true,
+  "order_writes": "disabled",
+  "submission_performed_by_verification": false,
+  "account": {
+    "masked_id": "****0101",
+    "market_id": 100,
+    "account_type": 2,
+    "account_title": "Moomoo x Qoder AI Paper Trading Agent Challenge",
+    "fingerprint_matches": true
+  },
+  "cash": {
+    "equity": "99992.91",
+    "cash": "89956.11",
+    "buying_power": "89956.11"
+  },
+  "positions": [
+    {
+      "symbol": "SH",
+      "quantity": 288,
+      "market_value": "10036.8"
+    }
+  ],
+  "open_orders": [],
+  "verified_order": {
+    "broker_order_id": "3120451",
+    "symbol": "SH",
+    "side": "BUY",
+    "status_code": 4,
+    "status": "FILLED",
+    "quantity": 288,
+    "filled_quantity": 288,
+    "price": "41.82",
+    "average_fill_price": "34.84",
+    "created_at_utc": "2026-11-20T14:35:09+00:00",
+    "updated_at_utc": "2026-11-20T14:35:21+00:00",
+    "order_type": 3,
+    "time_in_force": 0,
+    "trading_session": 1
+  },
+  "order_history_count": 3,
+  "as_of_utc": "2026-11-20T14:43:38.004078+00:00",
+  "reconciled": true,
+  "unknown_orders": 0,
+  "read_at_utc": "2026-11-20T14:43:38.299515+00:00",
+  "notes": [
+    "Sanitized excerpt of the observed CLI response; the other two history rows are the 18 November QQQ diagnostic BUY and SELL.",
+    "average_fill_price is the executed average; the broker price field is not the fill price.",
+    "reconciled is the broker account snapshot flag, not proof that the local submission row has transitioned to FILLED.",
+    "The original executor report remains ACKNOWLEDGED with an empty fills list; later broker evidence is recorded separately."
+  ]
+}

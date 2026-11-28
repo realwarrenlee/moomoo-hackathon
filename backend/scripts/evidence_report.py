@@ -339,7 +339,7 @@ def build_report(db: Path) -> str:
             research_section(),
             "## Missing or pending evidence",
             "",
-            "- First autonomous strategy paper order: pending. The two QQQ broker-confirmed fills are diagnostics; UPRO/SPXU acceptance orders and the first strategy order remain pending. No paper-account performance is reported until then.",
+            "- First autonomous strategy paper order: filled. Broker order `3120451` (BUY 288 SH, average US$34.84) filled on 20 November 2026 and reconciled by the scheduled risk monitor; the executor report recorded `ACKNOWLEDGED` before the separate read-only fill confirmation. Still not demonstrated: an autonomous SELL, a SPY fill or a completed strategy round trip. No paper-account performance is reported until then.",
             "- Account-exclusive `trade:write` scope: unverified (see `docs/integrations.md`).",
         ]
     )

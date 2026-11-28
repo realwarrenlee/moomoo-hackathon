@@ -19,8 +19,8 @@ The tier table:
 Volatility gates: annualized 20-session volatility above 40% forces CASH.
 Direction is taken from the 10-session return alone; trend confirmation may
 escalate the MODERATE band to the 40% ceiling. No band can exceed 40% of
-equity, so the whole-share 40% competition concentration cap (R019) is the
-binding ceiling.
+equity. Whole-share sizing also respects the fixed USD 40,000 initial-assets
+competition cap (R019), which gains cannot raise.
 """
 
 from __future__ import annotations
@@ -34,6 +34,7 @@ from decimal import ROUND_FLOOR, Decimal
 from app.models.contracts import AccountSnapshot, ProposalAction, TradeProposal
 from app.research.data import MarketHistory
 from app.risk.policy import (
+    COMPETITION_INITIAL_ASSETS_USD,
     COMPETITION_MAX_SINGLE_SECURITY_EQUITY_FRACTION,
     POLICY_VERSION_V3,
 )
@@ -456,7 +457,7 @@ def _competition_capped_quantity(
         return 0
     cap = int(
         (
-            account.equity
+            min(account.equity, COMPETITION_INITIAL_ASSETS_USD)
             * COMPETITION_MAX_SINGLE_SECURITY_EQUITY_FRACTION
             / close
         ).to_integral_value(rounding=ROUND_FLOOR)

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1",
+  "mode": "AUTO_PAPER_EXECUTION",
+  "status": "UNKNOWN",
+  "executed_at_utc": "2026-11-23T14:35:04.718356+00:00",
+  "session": "2026-11-20",
+  "policy_version": "risk-v3",
+  "exposure_tier": "STRONG",
+  "target_exposure_fraction": "-0.40",
+  "market_state": "STRONG_BEARISH",
+  "target_symbol": "SH",
+  "action": "BUY",
+  "decision_reason": "Tier target rose; increase SH from 288 to 1112 shares.",
+  "submission_performed": true,
+  "symbol": "SH",
+  "requested_quantity": 824,
+  "proposal_id": "spy-directional-risk-v3-2026-11-20-SH-BUY",
+  "policy_decision": "APPROVE",
+  "policy_rules": [],
+  "outcome": "ORDER_UNKNOWN",
+  "order": {
+    "client_order_key": "mootrade-dbec6f3cf09e6e5ca4ffa0419f0cce580084c4c76351476dac7e16f9b6f78254",
+    "broker_order_id": null,
+    "status": "UNKNOWN",
+    "fills": []
+  },
+  "reconciled": true
+}

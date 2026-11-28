@@ -1,0 +1,8 @@
+{
+  "workspace_id": "replace-with-your-workspace-id",
+  "environment_id": "replace-with-your-environment-id",
+  "coordinator_agent_id": "replace-with-your-coordinator-agent-id",
+  "researcher_agent_id": "replace-with-your-researcher-agent-id",
+  "auditor_agent_id": "replace-with-your-auditor-agent-id",
+  "strategy": "spy-directional"
+}

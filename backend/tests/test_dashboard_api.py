@@ -465,7 +465,7 @@ def test_analytics_shows_competition_period_without_paper_equity(tmp_path: Path)
     dataset = analytics["datasets"][0]
     assert dataset["id"] == "competition-period"
     assert dataset["label"] == "Competition period"
-    assert dataset["period"] == {"start": "2026-11-17", "end": "2026-11-30"}
+    assert dataset["period"] == {"start": "2026-11-17", "end": "2026-11-27"}
     assert dataset["axis_dates"] == [
         "2026-11-17",
         "2026-11-18",
@@ -475,7 +475,6 @@ def test_analytics_shows_competition_period_without_paper_equity(tmp_path: Path)
         "2026-11-24",
         "2026-11-25",
         "2026-11-27",
-        "2026-11-30",
     ]
     assert dataset["provenance"] == "CURRENT_MARKET_READ_ONLY"
     labels = {curve["label"] for curve in dataset["curves"]}
@@ -492,7 +491,7 @@ def test_analytics_shows_competition_period_without_paper_equity(tmp_path: Path)
     assert all(point["value"] == 100.0 for point in cash["points"])
     spy_metric = next(metric for metric in dataset["metrics"] if metric["strategy"] == "spy")
     assert spy_metric["provenance"] == "CURRENT_MARKET_READ_ONLY"
-    assert spy_metric["period"] == "2026-11-17 to 2026-11-30"
+    assert spy_metric["period"] == "2026-11-17 to 2026-11-27"
     assert spy_metric["total_return_pct"] == 0.5
     cash_metric = next(metric for metric in dataset["metrics"] if metric["strategy"] == "cash")
     assert cash_metric["total_return_pct"] == 0.0

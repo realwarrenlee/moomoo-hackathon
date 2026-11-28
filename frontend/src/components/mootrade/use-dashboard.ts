@@ -56,6 +56,7 @@ export function useDashboard<T>(
 
   useEffect(() => {
     active.current = true
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Start the async read with its initial loading state.
     void load(false)
     let timer: ReturnType<typeof setInterval> | undefined
     if (refreshMs > 0) {

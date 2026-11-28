@@ -77,6 +77,7 @@ const V3_RULES: [string, string, string][] = [
   ["R016", "Minimum exposure floor", "The 10% strategy floor is optional at the gate and skipped in the supervised path for small orders. R017 and R018 still apply."],
   ["R017", "Maximum effective exposure", "Post-order signed effective exposure stays within 40% of equity."],
   ["R018", "Declared target consistency", "Order quantity must match the declared target exposure within a 5-point tolerance."],
+  ["R019", "Competition concentration cap", "Post-order single-security exposure, including pending buys, cannot exceed the lower of 40% of current equity and US$40,000 initial-assets cap. SELLs are exempt."],
 ]
 
 function RulesReference() {

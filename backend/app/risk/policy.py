@@ -38,7 +38,9 @@ DEFAULT_MAX_DAILY_DRAWDOWN = Decimal("0.02")
 DEFAULT_BUYING_POWER_BUFFER = Decimal("5")
 # Verified from the official participation handbook (fetched 20 Nov 2026):
 # "Exposure to stock/ETF may not exceed 40% of total initial account assets",
-# enforced on entry. 40% of current equity is the more conservative reading.
+# enforced on entry. The verified competition starting assets were USD 100,000.
+# Keep the current-equity ceiling too; gains must never raise the fixed cap.
+COMPETITION_INITIAL_ASSETS_USD = Decimal("100000")
 COMPETITION_MAX_SINGLE_SECURITY_EQUITY_FRACTION = Decimal("0.40")
 DEFAULT_ALLOWED_SYMBOLS = frozenset(CANDIDATE_SYMBOLS)
 DEFAULT_LEVERAGE_BY_SYMBOL: dict[str, Decimal] = {
@@ -273,12 +275,14 @@ class RiskGate:
                 post_symbol_notional = (
                     position.market_value + symbol_pending_notional + requested_notional
                 )
-                if post_symbol_notional > account.equity * COMPETITION_MAX_SINGLE_SECURITY_EQUITY_FRACTION:
+                concentration_cap = min(account.equity, COMPETITION_INITIAL_ASSETS_USD) * COMPETITION_MAX_SINGLE_SECURITY_EQUITY_FRACTION
+                if post_symbol_notional > concentration_cap:
                     reject(
                         "R019",
                         "Post-order single-security exposure exceeds the competition 40% cap",
                         post_notional=post_symbol_notional,
                         equity=account.equity,
+                        cap_usd=concentration_cap,
                         maximum=COMPETITION_MAX_SINGLE_SECURITY_EQUITY_FRACTION,
                     )
                 effective_requested = requested_notional * leverage

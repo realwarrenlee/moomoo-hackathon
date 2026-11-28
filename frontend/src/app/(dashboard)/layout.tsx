@@ -2,6 +2,7 @@ import { AppSidebar } from "@/components/app-sidebar"
 import { CommandPalette } from "@/components/command-palette"
 import { DynamicBreadcrumb } from "@/components/dynamic-breadcrumb"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { RecordedDemoBanner } from "@/components/recorded-demo-banner"
 import { Separator } from "@/components/ui/separator"
 import {
   SidebarInset,
@@ -32,6 +33,7 @@ export default function DashboardLayout({
           </div>
         </header>
         <CommandPalette />
+        <RecordedDemoBanner />
         <main className="flex flex-1 flex-col">{children}</main>
       </SidebarInset>
     </SidebarProvider>

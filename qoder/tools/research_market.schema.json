@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 80
+    },
+    "strategy_version": {
+      "type": "string",
+      "enum": [
+        "spy-directional"
+      ]
+    }
+  },
+  "required": [
+    "run_id",
+    "strategy_version"
+  ],
+  "additionalProperties": false
+}

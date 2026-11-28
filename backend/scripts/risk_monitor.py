@@ -15,7 +15,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
-from datetime import UTC, date, datetime, time as wall_time
+from datetime import UTC, date, datetime, time as wall_time, timedelta
 from decimal import Decimal
 from pathlib import Path
 from typing import Any, Mapping, Protocol
@@ -91,7 +91,9 @@ def _parse_window_time(value: object, field: str) -> tuple[int, int]:
     return hour, minute
 
 
-def _parse_windows(config: Mapping[str, object]) -> dict[str, tuple[tuple[int, int], tuple[int, int]]]:
+def _parse_windows(
+    config: Mapping[str, object], session: date | None = None,
+) -> dict[str, tuple[tuple[int, int], tuple[int, int]]]:
     windows = config.get("windows")
     if not isinstance(windows, dict) or not windows:
         raise ScheduleError("risk monitor config needs windows")
@@ -105,6 +107,28 @@ def _parse_windows(config: Mapping[str, object]) -> dict[str, tuple[tuple[int, i
         if wall_time(*start) >= wall_time(*end):
             raise ScheduleError(f"risk monitor window {name} start is not before end")
         parsed[name] = (start, end)
+    closes = config.get("session_closes", {})
+    if not isinstance(closes, dict):
+        raise ScheduleError("session_closes must map ISO dates to ET close times")
+    for day, value in closes.items():
+        try:
+            parsed_day = date.fromisoformat(day)
+        except (ValueError, TypeError):
+            raise ScheduleError("session_closes needs ISO dates") from None
+        close = _parse_window_time(value, f"session_closes.{day}")
+        if not (wall_time(13) <= wall_time(*close) <= wall_time(16)):
+            raise ScheduleError("session close must be between 13:00 and 16:00 ET")
+        if parsed_day == session:
+            start, end = parsed["pre_close"]
+            anchor = datetime.combine(session, wall_time(*end))
+            duration = anchor - datetime.combine(session, wall_time(*start))
+            close_at = datetime.combine(session, wall_time(*close))
+            start_at = close_at - duration
+            cutoff = (start_at.hour, start_at.minute)
+            if cutoff <= parsed["midday"][0]:
+                raise ScheduleError("pre-close window must follow the midday start")
+            parsed["pre_close"] = (cutoff, close)
+            parsed["midday"] = (parsed["midday"][0], min(parsed["midday"][1], cutoff))
     return parsed
 
 
@@ -466,8 +490,8 @@ def run_once(
     if trigger not in {"manual", "task_scheduler"}:
         raise ValueError("risk monitor trigger must be manual or task_scheduler")
     config = _config(config_path)
-    windows = _parse_windows(config)
     now_et = now.astimezone(NY)
+    windows = _parse_windows(config, now_et.date())
     checked_at_utc = datetime.now(UTC).isoformat()
     log = log_path or (
         DEFAULT_LOG if state_path == DEFAULT_STATE else state_path.with_suffix(".events.jsonl")

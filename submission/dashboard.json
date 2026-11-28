@@ -1,0 +1,2673 @@
+{
+  "captured_at_utc": "2026-11-27T01:29:03.941688+00:00",
+  "notice": "Recorded real PAPER API responses; historical snapshots, never execution authority.",
+  "responses": {
+    "health": {
+      "state": "RECORDED_PAPER",
+      "generated_at_utc": "2026-11-27T01:29:03.941701+00:00",
+      "mode": "PAPER",
+      "read_only": true,
+      "trading_mode": "SUPERVISED_PAPER",
+      "order_writes_enabled": false,
+      "auth": {
+        "authorization": "PRESENT",
+        "reason": null,
+        "trade_write_granted": false,
+        "account_lock_configured": true,
+        "expires_at_utc": "2026-11-27T02:54:20.883125+00:00"
+      },
+      "database": {
+        "available": true,
+        "provenance": "RECORDED_LEDGER"
+      }
+    },
+    "overview": {
+      "state": "STALE",
+      "generated_at_utc": "2026-11-27T01:29:03.949037+00:00",
+      "mode": "PAPER",
+      "read_only": true,
+      "account": {
+        "masked_id": "****0101",
+        "title": "Moomoo x Qoder AI Paper Trading Agent Challenge",
+        "market_id": 100,
+        "account_type": 2,
+        "verified": true,
+        "equity": "99909.39",
+        "cash": "89956.11",
+        "buying_power": "89956.11",
+        "day_start_equity": "99909.39",
+        "peak_equity": "99909.39",
+        "positions_count": 1,
+        "open_orders_count": 0,
+        "reconciled": true,
+        "unknown_orders": 0,
+        "gross_exposure_pct": 9.962306846233371,
+        "effective_exposure_pct": -9.962306846233371,
+        "as_of_utc": "2026-11-27T01:29:06.743103+00:00",
+        "age_seconds": 0.0,
+        "provenance": "RECORDED_REAL_BROKER_READ"
+      },
+      "quotes": [
+        {
+          "symbol": "SPY",
+          "state": "STALE",
+          "price": "716.7",
+          "as_of_utc": "2026-11-25T21:00:00.293000+00:00",
+          "age_seconds": 102543.7,
+          "fresh": false,
+          "stale": true,
+          "sec_status": "NORMAL",
+          "suspended": false,
+          "market_state": "AFTER_HOURS_END",
+          "regular_session_open": false,
+          "error": null,
+          "provenance": "RECORDED_REAL_BROKER_READ"
+        },
+        {
+          "symbol": "SH",
+          "state": "STALE",
+          "price": "34.56",
+          "as_of_utc": "2026-11-25T21:00:00.591000+00:00",
+          "age_seconds": 102543.4,
+          "fresh": false,
+          "stale": true,
+          "sec_status": "NORMAL",
+          "suspended": false,
+          "market_state": "AFTER_HOURS_END",
+          "regular_session_open": false,
+          "error": null,
+          "provenance": "RECORDED_REAL_BROKER_READ"
+        }
+      ],
+      "safety": {
+        "trading_mode": "SUPERVISED_PAPER",
+        "order_writes_enabled": false,
+        "kill_switch_engaged": false,
+        "first_order_approval_count": 8,
+        "submission_count": 9,
+        "unknown_submissions": false,
+        "broker_order_endpoint_available": false,
+        "provenance": "RECORDED_CONTROLS"
+      },
+      "latest_agent_run": {
+        "run_id": "qoder-076a73ac-4a56-418e-bdfa-978a50a60760",
+        "mode": "CURRENT_MARKET_READ_ONLY",
+        "strategy_version": "spy-directional",
+        "status": "COMPLETED",
+        "outcome": "POLICY_REJECTED",
+        "notice": "Current read-only Moomoo evidence captured during/after the regular session. No order was submitted, approved or filled.",
+        "completed_at_utc": "2026-11-24T00:48:33.032288+00:00",
+        "session_count": 3,
+        "decision_time_utc": "2026-11-24T00:48:07.301577+00:00",
+        "data_as_of_utc": "2026-11-23T21:00:00+00:00",
+        "spy_session_date": "2026-11-23",
+        "spy_close": "722.29",
+        "spy_return_10d": "-0.0403884733422790258937942579",
+        "spy_sma50": "759.29535179012",
+        "spy_trend_pct": "-0.0487364392563130083155243313",
+        "spy_volatility_20d": "0.3188070099525032",
+        "market_state": "BEARISH",
+        "direction": "BEARISH",
+        "target_symbol": "SH",
+        "target_effective_exposure": "-1",
+        "current_symbol": "SH",
+        "current_quantity": 288,
+        "action": "BUY",
+        "reentry_symbol": null,
+        "decision_reason": "Tier target rose; increase SH from 288 to 1165 shares.",
+        "selected_symbol": "SH",
+        "proposal": {
+          "proposal_id": "spy-directional-risk-v3-2026-11-23-SH-BUY",
+          "symbol": "SH",
+          "action": "BUY",
+          "requested_quantity": 877,
+          "thesis": "SPY closed at 722.29 with a 10-session return of -4.04%, a 50-session SMA of 759.30 and 31.88% annualized volatility. The MODERATE tier sets a target of -40% of equity in S&P 500 exposure; SH at 1x daily leverage expresses it with about 40% of equity in cash.",
+          "invalidation": "The tier is re-evaluated on every completed session: exit or reduce when the tier drops or the direction flips. Overnight gaps can move the position beyond the 2% daily drawdown brake."
+        },
+        "risk_decision": {
+          "policy_version": "risk-v3",
+          "decision": "REJECT",
+          "approved_quantity": 0,
+          "reasons": [
+            {
+              "rule_id": "R007",
+              "message": "Quote is stale (older than 300s)"
+            },
+            {
+              "rule_id": "R012",
+              "message": "Orders are limited to the regular exchange session"
+            },
+            {
+              "rule_id": "R010",
+              "message": "Order writes are disabled by control state"
+            },
+            {
+              "rule_id": "R014",
+              "message": "This paper order requires an exact-order owner approval or a valid autonomous-policy authorization"
+            }
+          ]
+        },
+        "no_trade_reason": null,
+        "candidates": [
+          {
+            "symbol": "SPY",
+            "direction": 1,
+            "leverage": "1",
+            "effective_exposure": "1",
+            "close": "722.29",
+            "eligible": false,
+            "selected": false,
+            "reasons": [
+              "Instrument direction does not match the SPY signal"
+            ]
+          },
+          {
+            "symbol": "SH",
+            "direction": -1,
+            "leverage": "1",
+            "effective_exposure": "-1",
+            "close": "34.27",
+            "eligible": true,
+            "selected": true,
+            "reasons": []
+          }
+        ],
+        "summaries": [
+          {
+            "role": "coordinator_ready",
+            "text": "READY qoder-076a73ac-4a56-418e-bdfa-978a50a60760\n\nMode: CURRENT_MARKET_READ_ONLY\n\nBoundary confirmed: strategy allowlist and selection are spy-directional. Read-only coordination only — NO_TRADE preserved. This is not an order, fill, owner approval, or live-account claim, and it does not discuss or place any order."
+          },
+          {
+            "role": "researcher",
+            "text": "**Mode: CURRENT_MARKET_READ_ONLY** (read-only Moomoo evidence; not an order, approval, or fill)\n\n**Run** `qoder-076a73ac-4a56-418e-bdfa-978a50a60760` · strategy `spy-directional`\n- Decision time: `2026-11-24T00:48:07.301577+00:00`\n- Data as of: `2026-11-23T21:00:00+00:00` · SPY session `2026-11-23`\n\n**SPY state**\n- Close: 722.29\n- 10-session return: **-4.04%** (deterministic momentum input)\n- 50-session SMA: 759.295 → price-to-SMA trend: **-4.87%**\n- 20-session annualized volatility: **31.88%**\n- Market state / direction: **BEARISH** / **BEARISH**\n\n**Instrument selection**\n- Candidates: SPY — not eligible (\"Instrument direction does not match the SPY signal\"); **SH — eligible and selected** (direction -1, 1x leverage, effective exposure -1, close 34.27)\n- Target symbol: **SH** · target effective exposure **-1** · exposure tier **MODERATE** · target exposure fraction **-0.40**\n- No CASH selection this run; `no_trade_reason` is null (no NO_TRADE) and no `reentry_symbol`\n\n**Holding and action**\n- Current holding: **SH, 288 shares** (unchanged — no HOLD decision in this artifact)\n- Action: **BUY** — decision reason: \"Tier target rose; increase SH from 288 to 1165 shares.\"\n- Proposal `spy-directional-risk-v3-2026-11-23-SH-BUY`: BUY 877 shares of SH\n- Thesis: bearish SPY signal with 31.88% volatility → MODERATE tier targets -40% of equity in S&P 500 exposure, expressed via 1x SH with roughly 40% of equity in cash\n- Invalidation: tier re-evaluated each completed session; exit/reduce on tier drop or direction flip; overnight gaps can exceed the 2% daily drawdown brake\n- Evidence IDs: `bar:SPY:2026-11-23`, `bar:SH:20261123`\n\nNot verified or actionable by me: this researcher cannot evaluate risk, approve, or execute orders, and has no broker or credential access."
+          },
+          {
+            "role": "auditor",
+            "text": "**Deterministic decision: REJECT** — policy `risk-v3`, approved_quantity 0, mode CURRENT_MARKET_READ_ONLY. Proposal was passed through unmodified once; the gate result is final and my prose cannot override it.\n\nRule IDs cited:\n- **R007** — quote stale: age 13,703.47s vs 300s limit\n- **R012** — orders limited to regular exchange session (decision at 00:48Z is outside RTH)\n- **R010** — order writes disabled by control state (writes_enabled=False; kill_switch=False; circuit_breaker=False)\n- **R014** — no exact-order owner approval and no autonomous-policy authorization (approval_record=False, autonomous_authorization=False)\n\n**Strongest counterargument (against the proposal itself):** the thesis mischaracterizes the instrument. SH is a 1x *inverse* S&P 500 product, not a cash equivalent — so \"SH at 1x daily leverage expresses it with about 40% of equity in cash\" is internally wrong; it expresses a *short* 40% exposure, i.e. it adds inverse beta to a -40% target rather than parking capital in cash. Compounding that, `target_exposure_fraction` is null while a 877-share quantity and a tier target are asserted, so sizing cannot be reconciled against any stated target. The two evidence IDs are also inconsistently formatted (`bar:SPY:2026-11-23` vs `bar:SH:20261123`), leaving the SH print's as-of date ambiguous. No formal evidence inconsistency was raised by the runner (result `ok:true`), so this is a thesis-quality objection, not an override.\n\n**Downside:** at ~40% notional of equity in an inverse ETF, a sustained market reversal produces losses amplified by daily-reset decay and volatility drag in a 31.88% annualized vol regime; the strategy's own 2% daily brake does not protect against overnight gaps, and the last quote is ~3.8h old, so the true entry price is unknown.\n\n**Invalidation risk:** the tier is re-evaluated each completed session, so a single direction flip or tier downgrade forces exit/reduce — potentially right after entry, and at prices set by a stale/opening quote. Additionally, with R010/R014 unresolved, any re-submission will fail again until writes are enabled and an exact-order owner approval exists.\n\nAn APPROVE would still not be owner authorization; this result is REJECT and is not an order instruction."
+          },
+          {
+            "role": "coordinator_final",
+            "text": "Run close — qoder-076a73ac-4a56-418e-bdfa-978a50a60760\n\nMode: CURRENT_MARKET_READ_ONLY. Strategy: spy-directional (allowlisted).\n\nDeterministic outcome: POLICY_REJECTED — REJECT, approved_quantity 0, policy risk-v3. No trade. NO_TRADE preserved.\n\nGate reasons as supplied:\n- R007 — quote stale, age 13,703.47s vs 300s limit\n- R012 — order outside regular exchange session (decision 00:48Z)\n- R010 — order writes disabled by control state (writes_enabled=False)\n- R014 — no exact-order owner approval and no autonomous-policy authorization\n\nSanitized artifacts recorded: market_state/direction BEARISH, SPY close 722.29, 10-session return -4.04%, SMA50 759.30, 20d vol 31.88%, symbol SH, BUY 877 requested, decision_time 2026-11-24T00:48:07Z, data_as_of 2026-11-23T21:00:00Z.\n\nLimitations and non-claims:\n- This is a read-only coordination summary of a supplied deterministic result, not an order, fill, or execution instruction.\n- No broker fill occurred; no current owner approval exists; no live-account state is asserted or verified.\n- The auditor's noted proposal-quality concerns (SH inverse-not-cash characterization, null target_exposure_fraction, inconsistent evidence-ID formatting, stale quote, overnight-gap exposure) are recorded as observations only and do not alter the runner's final gate result.\n- Any re-submission would still face R010/R014 unless control state and approval change; that determination is outside this run."
+          }
+        ],
+        "data_collection": {
+          "collected_at_utc": "2026-11-24T00:48:07.301577+00:00",
+          "us_eastern_time": "2026-11-23T19:48:07.301577-05:00",
+          "quotes": [
+            {
+              "symbol": "SPY",
+              "data_time_utc": "2026-11-23T21:00:00+00:00",
+              "age_seconds": 13687.3,
+              "market_state": "AFTER_HOURS_BEGIN"
+            },
+            {
+              "symbol": "SH",
+              "data_time_utc": "2026-11-23T21:00:00.213000+00:00",
+              "age_seconds": 13687.1,
+              "market_state": "AFTER_HOURS_BEGIN"
+            }
+          ],
+          "account_as_of_utc": "2026-11-24T00:48:09.379016+00:00",
+          "account_age_seconds": 0.0,
+          "regular_session_required": false
+        },
+        "provenance": "CURRENT_MARKET_READ_ONLY"
+      },
+      "warnings": [
+        "RECORDED PAPER DEMO captured 2026-11-27T01:29:03.941688+00:00; no current broker connection.",
+        "SPY, SH quote is outside the 300-second execution window.",
+        "US regular market session is not open."
+      ]
+    },
+    "portfolio": {
+      "state": "HISTORICAL",
+      "generated_at_utc": "2026-11-27T01:29:07.582795+00:00",
+      "mode": "PAPER",
+      "read_only": true,
+      "account": {
+        "masked_id": "****0101",
+        "equity": "99909.39",
+        "cash": "89956.11",
+        "buying_power": "89956.11",
+        "positions_count": 1,
+        "open_orders_count": 0,
+        "reconciled": true,
+        "unknown_orders": 0,
+        "as_of_utc": "2026-11-27T01:29:08.795971+00:00",
+        "age_seconds": 0.0,
+        "provenance": "RECORDED_REAL_BROKER_READ"
+      },
+      "positions": [
+        {
+          "symbol": "SH",
+          "quantity": 288,
+          "market_value": "9953.28",
+          "provenance": "RECORDED_REAL_BROKER_READ"
+        }
+      ],
+      "open_orders": [],
+      "today_orders": [],
+      "history_orders": [
+        {
+          "broker_order_id": "3120451",
+          "symbol": "SH",
+          "side": "BUY",
+          "status": "FILLED",
+          "quantity": 288,
+          "filled_quantity": 288,
+          "price": "41.82",
+          "average_fill_price": "34.84",
+          "created_at_utc": "2026-11-20T14:35:09+00:00",
+          "updated_at_utc": "2026-11-20T14:35:21+00:00",
+          "remark": "MTP1-b31b2238d4e20ddb20bf9e2a12ed5b086d9cc36ee9d25c6bde3b5d8138e6640c",
+          "provenance": "RECORDED_REAL_BROKER_READ"
+        },
+        {
+          "broker_order_id": "3115920",
+          "symbol": "QQQ",
+          "side": "SELL",
+          "status": "FILLED",
+          "quantity": 1,
+          "filled_quantity": 1,
+          "price": "545.683",
+          "average_fill_price": "654.73",
+          "created_at_utc": "2026-11-18T14:45:21+00:00",
+          "updated_at_utc": "2026-11-18T14:45:27+00:00",
+          "remark": "MTP1-e40567745d569de8344c7aa8cc3f736dc91883f92f6337e0c5bce8548f74391b",
+          "provenance": "RECORDED_REAL_BROKER_READ"
+        },
+        {
+          "broker_order_id": "3115842",
+          "symbol": "QQQ",
+          "side": "BUY",
+          "status": "FILLED",
+          "quantity": 1,
+          "filled_quantity": 1,
+          "price": "794.064",
+          "average_fill_price": "661.72",
+          "created_at_utc": "2026-11-18T14:33:32+00:00",
+          "updated_at_utc": "2026-11-18T14:33:36+00:00",
+          "remark": "MTP1-a33298d06d53fc9366998d16d60c4f3bf1a29a373ba7c2356682a72bd82b68ec",
+          "provenance": "RECORDED_REAL_BROKER_READ"
+        }
+      ],
+      "warnings": [
+        "RECORDED PAPER DEMO captured 2026-11-27T01:29:03.941688+00:00; no current broker connection."
+      ]
+    },
+    "risk": {
+      "state": "LOCKED",
+      "generated_at_utc": "2026-11-27T01:29:09.388368+00:00",
+      "mode": "PAPER",
+      "read_only": true,
+      "policy_version": "risk-v3",
+      "limits": {
+        "min_effective_exposure_pct": 10.0,
+        "max_effective_exposure_pct": 40.0,
+        "max_leverage": 1.0,
+        "max_open_positions": 1,
+        "max_daily_drawdown_pct": 2.0,
+        "max_quote_age_seconds": 300,
+        "max_account_age_seconds": 60,
+        "buying_power_buffer_usd": 5.0
+      },
+      "allowed_symbols": [
+        "SPY",
+        "SH"
+      ],
+      "controls": {
+        "trading_mode": "SUPERVISED_PAPER",
+        "order_writes_enabled": false,
+        "kill_switch_engaged": false,
+        "first_order_approval_count": 8,
+        "submission_count": 9,
+        "unknown_submissions": false,
+        "broker_order_endpoint_available": false,
+        "provenance": "RECORDED_CONTROLS"
+      },
+      "execution_locked": true,
+      "lock_reasons": [
+        "ORDER_WRITES_ENABLED=false",
+        "EVERY supervised BUY and SELL requires owner approval for the exact proposal and client order key; only the scheduled autonomous executor may submit without per-order approval, and only under a valid, unexpired risk-v3 activation pin.",
+        "No fresh quote is available for execution.",
+        "US regular market session is not open.",
+        "The read-only REST adapter has no order endpoint."
+      ],
+      "account": {
+        "masked_id": "****0101",
+        "title": "Moomoo x Qoder AI Paper Trading Agent Challenge",
+        "market_id": 100,
+        "account_type": 2,
+        "verified": true,
+        "equity": "99909.39",
+        "cash": "89956.11",
+        "buying_power": "89956.11",
+        "day_start_equity": "99909.39",
+        "peak_equity": "99909.39",
+        "positions_count": 1,
+        "open_orders_count": 0,
+        "reconciled": true,
+        "unknown_orders": 0,
+        "gross_exposure_pct": 9.962306846233371,
+        "effective_exposure_pct": -9.962306846233371,
+        "as_of_utc": "2026-11-27T01:29:10.112380+00:00",
+        "age_seconds": 0.0,
+        "provenance": "RECORDED_REAL_BROKER_READ"
+      },
+      "quotes": [
+        {
+          "symbol": "SPY",
+          "state": "STALE",
+          "price": "716.7",
+          "as_of_utc": "2026-11-25T21:00:00.293000+00:00",
+          "age_seconds": 102549.1,
+          "fresh": false,
+          "stale": true,
+          "sec_status": "NORMAL",
+          "suspended": false,
+          "market_state": "AFTER_HOURS_END",
+          "regular_session_open": false,
+          "error": null,
+          "provenance": "RECORDED_REAL_BROKER_READ"
+        },
+        {
+          "symbol": "SH",
+          "state": "STALE",
+          "price": "34.56",
+          "as_of_utc": "2026-11-25T21:00:00.591000+00:00",
+          "age_seconds": 102548.8,
+          "fresh": false,
+          "stale": true,
+          "sec_status": "NORMAL",
+          "suspended": false,
+          "market_state": "AFTER_HOURS_END",
+          "regular_session_open": false,
+          "error": null,
+          "provenance": "RECORDED_REAL_BROKER_READ"
+        }
+      ],
+      "last_real_preflight": {
+        "kind": "REAL_READ_ONLY_PREFLIGHT",
+        "mode": "PAPER",
+        "checked_at_utc": "2026-11-18T07:16:16.104200+00:00",
+        "decision": "REJECT",
+        "rejection_rule_ids": [
+          "R007",
+          "R012",
+          "R010",
+          "R014"
+        ],
+        "reasons": [
+          "R007 Quote is stale (older than 300s)",
+          "R012 Orders are limited to the regular exchange session",
+          "R010 Order writes are disabled by control state",
+          "R014 First paper order requires explicit owner approval"
+        ],
+        "submission_performed": false,
+        "order_endpoint_contacted": false,
+        "scope_trade_write": false,
+        "quotes": [
+          {
+            "symbol": "SPY",
+            "last_price": 732.44,
+            "data_time_utc": "2026-11-17T21:00:00.194000+00:00",
+            "age_seconds": 36974.8,
+            "sec_status": "NORMAL",
+            "suspension": false,
+            "market_state": "AFTER_HOURS_END"
+          },
+          {
+            "symbol": "QQQ",
+            "last_price": 656.95,
+            "data_time_utc": "2026-11-17T21:00:00.204000+00:00",
+            "age_seconds": 36974.8,
+            "sec_status": "NORMAL",
+            "suspension": false,
+            "market_state": "AFTER_HOURS_END"
+          },
+          {
+            "symbol": "IWM",
+            "last_price": 269.05,
+            "data_time_utc": "2026-11-17T21:00:00+00:00",
+            "age_seconds": 36975.0,
+            "sec_status": "NORMAL",
+            "suspension": false,
+            "market_state": "AFTER_HOURS_END"
+          }
+        ],
+        "provenance": "RECORDED_REAL_PREFLIGHT"
+      },
+      "warnings": [
+        "RECORDED PAPER DEMO captured 2026-11-27T01:29:03.941688+00:00; no current broker connection.",
+        "risk-v3 AUTO_PAPER pin (SPY, SH) authorises the scheduled autonomous executor until 2026-11-27T18:00:00+00:00; this dashboard is read-only and never submits."
+      ],
+      "activation": {
+        "policy_version": "risk-v3",
+        "allowed_symbols": [
+          "SPY",
+          "SH"
+        ],
+        "activated_at_utc": "2026-11-20T02:25:30.799500+00:00",
+        "expires_at_utc": "2026-11-27T18:00:00+00:00",
+        "status": "ACTIVE"
+      }
+    },
+    "agents": {
+      "state": "HISTORICAL",
+      "generated_at_utc": "2026-11-27T01:29:10.405032+00:00",
+      "mode": "PAPER",
+      "read_only": true,
+      "notice": "Current read-only Moomoo evidence from the competition paper account, current quote snapshots and completed daily bars. No order was submitted or approved.",
+      "runs": [
+        {
+          "run_id": "qoder-076a73ac-4a56-418e-bdfa-978a50a60760",
+          "mode": "CURRENT_MARKET_READ_ONLY",
+          "strategy_version": "spy-directional",
+          "status": "COMPLETED",
+          "outcome": "POLICY_REJECTED",
+          "notice": "Current read-only Moomoo evidence captured during/after the regular session. No order was submitted, approved or filled.",
+          "completed_at_utc": "2026-11-24T00:48:33.032288+00:00",
+          "session_count": 3,
+          "decision_time_utc": "2026-11-24T00:48:07.301577+00:00",
+          "data_as_of_utc": "2026-11-23T21:00:00+00:00",
+          "spy_session_date": "2026-11-23",
+          "spy_close": "722.29",
+          "spy_return_10d": "-0.0403884733422790258937942579",
+          "spy_sma50": "759.29535179012",
+          "spy_trend_pct": "-0.0487364392563130083155243313",
+          "spy_volatility_20d": "0.3188070099525032",
+          "market_state": "BEARISH",
+          "direction": "BEARISH",
+          "target_symbol": "SH",
+          "target_effective_exposure": "-1",
+          "current_symbol": "SH",
+          "current_quantity": 288,
+          "action": "BUY",
+          "reentry_symbol": null,
+          "decision_reason": "Tier target rose; increase SH from 288 to 1165 shares.",
+          "selected_symbol": "SH",
+          "proposal": {
+            "proposal_id": "spy-directional-risk-v3-2026-11-23-SH-BUY",
+            "symbol": "SH",
+            "action": "BUY",
+            "requested_quantity": 877,
+            "thesis": "SPY closed at 722.29 with a 10-session return of -4.04%, a 50-session SMA of 759.30 and 31.88% annualized volatility. The MODERATE tier sets a target of -40% of equity in S&P 500 exposure; SH at 1x daily leverage expresses it with about 40% of equity in cash.",
+            "invalidation": "The tier is re-evaluated on every completed session: exit or reduce when the tier drops or the direction flips. Overnight gaps can move the position beyond the 2% daily drawdown brake."
+          },
+          "risk_decision": {
+            "policy_version": "risk-v3",
+            "decision": "REJECT",
+            "approved_quantity": 0,
+            "reasons": [
+              {
+                "rule_id": "R007",
+                "message": "Quote is stale (older than 300s)"
+              },
+              {
+                "rule_id": "R012",
+                "message": "Orders are limited to the regular exchange session"
+              },
+              {
+                "rule_id": "R010",
+                "message": "Order writes are disabled by control state"
+              },
+              {
+                "rule_id": "R014",
+                "message": "This paper order requires an exact-order owner approval or a valid autonomous-policy authorization"
+              }
+            ]
+          },
+          "no_trade_reason": null,
+          "candidates": [
+            {
+              "symbol": "SPY",
+              "direction": 1,
+              "leverage": "1",
+              "effective_exposure": "1",
+              "close": "722.29",
+              "eligible": false,
+              "selected": false,
+              "reasons": [
+                "Instrument direction does not match the SPY signal"
+              ]
+            },
+            {
+              "symbol": "SH",
+              "direction": -1,
+              "leverage": "1",
+              "effective_exposure": "-1",
+              "close": "34.27",
+              "eligible": true,
+              "selected": true,
+              "reasons": []
+            }
+          ],
+          "summaries": [
+            {
+              "role": "coordinator_ready",
+              "text": "READY qoder-076a73ac-4a56-418e-bdfa-978a50a60760\n\nMode: CURRENT_MARKET_READ_ONLY\n\nBoundary confirmed: strategy allowlist and selection are spy-directional. Read-only coordination only — NO_TRADE preserved. This is not an order, fill, owner approval, or live-account claim, and it does not discuss or place any order."
+            },
+            {
+              "role": "researcher",
+              "text": "**Mode: CURRENT_MARKET_READ_ONLY** (read-only Moomoo evidence; not an order, approval, or fill)\n\n**Run** `qoder-076a73ac-4a56-418e-bdfa-978a50a60760` · strategy `spy-directional`\n- Decision time: `2026-11-24T00:48:07.301577+00:00`\n- Data as of: `2026-11-23T21:00:00+00:00` · SPY session `2026-11-23`\n\n**SPY state**\n- Close: 722.29\n- 10-session return: **-4.04%** (deterministic momentum input)\n- 50-session SMA: 759.295 → price-to-SMA trend: **-4.87%**\n- 20-session annualized volatility: **31.88%**\n- Market state / direction: **BEARISH** / **BEARISH**\n\n**Instrument selection**\n- Candidates: SPY — not eligible (\"Instrument direction does not match the SPY signal\"); **SH — eligible and selected** (direction -1, 1x leverage, effective exposure -1, close 34.27)\n- Target symbol: **SH** · target effective exposure **-1** · exposure tier **MODERATE** · target exposure fraction **-0.40**\n- No CASH selection this run; `no_trade_reason` is null (no NO_TRADE) and no `reentry_symbol`\n\n**Holding and action**\n- Current holding: **SH, 288 shares** (unchanged — no HOLD decision in this artifact)\n- Action: **BUY** — decision reason: \"Tier target rose; increase SH from 288 to 1165 shares.\"\n- Proposal `spy-directional-risk-v3-2026-11-23-SH-BUY`: BUY 877 shares of SH\n- Thesis: bearish SPY signal with 31.88% volatility → MODERATE tier targets -40% of equity in S&P 500 exposure, expressed via 1x SH with roughly 40% of equity in cash\n- Invalidation: tier re-evaluated each completed session; exit/reduce on tier drop or direction flip; overnight gaps can exceed the 2% daily drawdown brake\n- Evidence IDs: `bar:SPY:2026-11-23`, `bar:SH:20261123`\n\nNot verified or actionable by me: this researcher cannot evaluate risk, approve, or execute orders, and has no broker or credential access."
+            },
+            {
+              "role": "auditor",
+              "text": "**Deterministic decision: REJECT** — policy `risk-v3`, approved_quantity 0, mode CURRENT_MARKET_READ_ONLY. Proposal was passed through unmodified once; the gate result is final and my prose cannot override it.\n\nRule IDs cited:\n- **R007** — quote stale: age 13,703.47s vs 300s limit\n- **R012** — orders limited to regular exchange session (decision at 00:48Z is outside RTH)\n- **R010** — order writes disabled by control state (writes_enabled=False; kill_switch=False; circuit_breaker=False)\n- **R014** — no exact-order owner approval and no autonomous-policy authorization (approval_record=False, autonomous_authorization=False)\n\n**Strongest counterargument (against the proposal itself):** the thesis mischaracterizes the instrument. SH is a 1x *inverse* S&P 500 product, not a cash equivalent — so \"SH at 1x daily leverage expresses it with about 40% of equity in cash\" is internally wrong; it expresses a *short* 40% exposure, i.e. it adds inverse beta to a -40% target rather than parking capital in cash. Compounding that, `target_exposure_fraction` is null while a 877-share quantity and a tier target are asserted, so sizing cannot be reconciled against any stated target. The two evidence IDs are also inconsistently formatted (`bar:SPY:2026-11-23` vs `bar:SH:20261123`), leaving the SH print's as-of date ambiguous. No formal evidence inconsistency was raised by the runner (result `ok:true`), so this is a thesis-quality objection, not an override.\n\n**Downside:** at ~40% notional of equity in an inverse ETF, a sustained market reversal produces losses amplified by daily-reset decay and volatility drag in a 31.88% annualized vol regime; the strategy's own 2% daily brake does not protect against overnight gaps, and the last quote is ~3.8h old, so the true entry price is unknown.\n\n**Invalidation risk:** the tier is re-evaluated each completed session, so a single direction flip or tier downgrade forces exit/reduce — potentially right after entry, and at prices set by a stale/opening quote. Additionally, with R010/R014 unresolved, any re-submission will fail again until writes are enabled and an exact-order owner approval exists.\n\nAn APPROVE would still not be owner authorization; this result is REJECT and is not an order instruction."
+            },
+            {
+              "role": "coordinator_final",
+              "text": "Run close — qoder-076a73ac-4a56-418e-bdfa-978a50a60760\n\nMode: CURRENT_MARKET_READ_ONLY. Strategy: spy-directional (allowlisted).\n\nDeterministic outcome: POLICY_REJECTED — REJECT, approved_quantity 0, policy risk-v3. No trade. NO_TRADE preserved.\n\nGate reasons as supplied:\n- R007 — quote stale, age 13,703.47s vs 300s limit\n- R012 — order outside regular exchange session (decision 00:48Z)\n- R010 — order writes disabled by control state (writes_enabled=False)\n- R014 — no exact-order owner approval and no autonomous-policy authorization\n\nSanitized artifacts recorded: market_state/direction BEARISH, SPY close 722.29, 10-session return -4.04%, SMA50 759.30, 20d vol 31.88%, symbol SH, BUY 877 requested, decision_time 2026-11-24T00:48:07Z, data_as_of 2026-11-23T21:00:00Z.\n\nLimitations and non-claims:\n- This is a read-only coordination summary of a supplied deterministic result, not an order, fill, or execution instruction.\n- No broker fill occurred; no current owner approval exists; no live-account state is asserted or verified.\n- The auditor's noted proposal-quality concerns (SH inverse-not-cash characterization, null target_exposure_fraction, inconsistent evidence-ID formatting, stale quote, overnight-gap exposure) are recorded as observations only and do not alter the runner's final gate result.\n- Any re-submission would still face R010/R014 unless control state and approval change; that determination is outside this run."
+            }
+          ],
+          "data_collection": {
+            "collected_at_utc": "2026-11-24T00:48:07.301577+00:00",
+            "us_eastern_time": "2026-11-23T19:48:07.301577-05:00",
+            "quotes": [
+              {
+                "symbol": "SPY",
+                "data_time_utc": "2026-11-23T21:00:00+00:00",
+                "age_seconds": 13687.3,
+                "market_state": "AFTER_HOURS_BEGIN"
+              },
+              {
+                "symbol": "SH",
+                "data_time_utc": "2026-11-23T21:00:00.213000+00:00",
+                "age_seconds": 13687.1,
+                "market_state": "AFTER_HOURS_BEGIN"
+              }
+            ],
+            "account_as_of_utc": "2026-11-24T00:48:09.379016+00:00",
+            "account_age_seconds": 0.0,
+            "regular_session_required": false
+          },
+          "provenance": "CURRENT_MARKET_READ_ONLY"
+        }
+      ]
+    },
+    "analytics": {
+      "state": "HISTORICAL",
+      "generated_at_utc": "2026-11-27T01:29:10.408650+00:00",
+      "mode": "PAPER",
+      "read_only": true,
+      "notice": "Competition-period evidence only (17 Nov to 27 Nov 2026): broker-observed day-start equity and completed Moomoo daily bars. No backtest data is shown.",
+      "paper_account_performance": {
+        "available": true,
+        "reason": "Broker-observed day-start equity exists within the competition period.",
+        "provenance": "RECORDED_REAL_BROKER_READ"
+      },
+      "datasets": [
+        {
+          "id": "competition-period",
+          "label": "Competition period",
+          "period": {
+            "start": "2026-11-17",
+            "end": "2026-11-27"
+          },
+          "generated_at_utc": null,
+          "curves": [
+            {
+              "key": "paper_account",
+              "label": "Paper account",
+              "points": [
+                {
+                  "date": "2026-11-17",
+                  "value": 100.0
+                },
+                {
+                  "date": "2026-11-18",
+                  "value": 100.0
+                },
+                {
+                  "date": "2026-11-19",
+                  "value": 99.991
+                },
+                {
+                  "date": "2026-11-20",
+                  "value": 99.991
+                },
+                {
+                  "date": "2026-11-23",
+                  "value": 99.8921
+                },
+                {
+                  "date": "2026-11-24",
+                  "value": 99.8115
+                },
+                {
+                  "date": "2026-11-25",
+                  "value": 100.1412
+                },
+                {
+                  "date": "2026-11-27",
+                  "value": 99.9094
+                }
+              ]
+            },
+            {
+              "key": "spy",
+              "label": "SPY",
+              "points": [
+                {
+                  "date": "2026-11-17",
+                  "value": 100.0
+                },
+                {
+                  "date": "2026-11-18",
+                  "value": 99.6942
+                },
+                {
+                  "date": "2026-11-19",
+                  "value": 97.7377
+                },
+                {
+                  "date": "2026-11-20",
+                  "value": 94.1797
+                },
+                {
+                  "date": "2026-11-23",
+                  "value": 98.6142
+                },
+                {
+                  "date": "2026-11-24",
+                  "value": 98.135
+                },
+                {
+                  "date": "2026-11-25",
+                  "value": 97.851
+                }
+              ]
+            },
+            {
+              "key": "cash",
+              "label": "Cash",
+              "points": [
+                {
+                  "date": "2026-11-17",
+                  "value": 100.0
+                },
+                {
+                  "date": "2026-11-18",
+                  "value": 100.0
+                },
+                {
+                  "date": "2026-11-19",
+                  "value": 100.0
+                },
+                {
+                  "date": "2026-11-20",
+                  "value": 100.0
+                },
+                {
+                  "date": "2026-11-23",
+                  "value": 100.0
+                },
+                {
+                  "date": "2026-11-24",
+                  "value": 100.0
+                },
+                {
+                  "date": "2026-11-25",
+                  "value": 100.0
+                },
+                {
+                  "date": "2026-11-27",
+                  "value": 100.0
+                }
+              ]
+            }
+          ],
+          "metrics": [
+            {
+              "strategy": "paper_account",
+              "label": "Paper account",
+              "period": "2026-11-17 to 2026-11-27",
+              "trades": null,
+              "exposure_pct": null,
+              "provenance": "RECORDED_REAL_BROKER_READ",
+              "total_return_pct": -0.0906,
+              "max_drawdown_pct": 0.2315,
+              "annualized_volatility_pct": 2.7341,
+              "sharpe": -1.1818
+            },
+            {
+              "strategy": "spy",
+              "label": "SPY",
+              "period": "2026-11-17 to 2026-11-27",
+              "trades": null,
+              "exposure_pct": null,
+              "provenance": "CURRENT_MARKET_READ_ONLY",
+              "total_return_pct": -2.149,
+              "max_drawdown_pct": 5.8203,
+              "annualized_volatility_pct": 44.3559,
+              "sharpe": -1.8705
+            },
+            {
+              "strategy": "cash",
+              "label": "Cash",
+              "period": "2026-11-17 to 2026-11-27",
+              "total_return_pct": 0.0,
+              "max_drawdown_pct": 0.0,
+              "annualized_volatility_pct": 0.0,
+              "sharpe": null,
+              "trades": null,
+              "exposure_pct": null,
+              "provenance": "RECORDED_LEDGER"
+            }
+          ],
+          "axis_dates": [
+            "2026-11-17",
+            "2026-11-18",
+            "2026-11-19",
+            "2026-11-20",
+            "2026-11-23",
+            "2026-11-24",
+            "2026-11-25",
+            "2026-11-27"
+          ],
+          "limitations": [
+            "Paper-account equity is broker-observed day-start equity, not intraday mark-to-market or fill-derived P&L.",
+            "SPY is normalised to its first competition close from completed Moomoo daily bars.",
+            "Cash is a flat 100 baseline for comparison, not an account balance.",
+            "A few sessions make Sharpe and volatility descriptive only, not statistically meaningful."
+          ],
+          "provenance": "RECORDED_REAL_BROKER_READ"
+        }
+      ]
+    },
+    "audit": {
+      "state": "HISTORICAL",
+      "generated_at_utc": "2026-11-27T01:29:10.416989+00:00",
+      "mode": "PAPER",
+      "read_only": true,
+      "counts": {
+        "events": 188,
+        "submissions": 9,
+        "unknown_submissions": false
+      },
+      "events": [
+        {
+          "event_id": "2dc31027-6942-4f8b-861d-6882723a9fa1",
+          "occurred_at_utc": "2026-11-27T01:14:02.712661+00:00",
+          "event_type": "UNKNOWN_RESOLVED",
+          "source": "resolve_unknown_cli",
+          "run_id": "spy-directional-risk-v3-2026-11-20-SH-BUY",
+          "correlation_id": "spy-directional-risk-v3-2026-11-20-SH-BUY",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "26431de0-fd90-4f52-bc34-eb353cce1458",
+          "occurred_at_utc": "2026-11-27T00:58:44.504313+00:00",
+          "event_type": "QODER_TOOL_RESULT",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-8261cbbe-8261-4956-9e45-ccf743451321",
+          "correlation_id": "evt_00wpnn80qo35semo5lcx",
+          "summary": "CURRENT_MARKET_READ_ONLY tool result; proposal=present.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "7e1e4353-2c6e-4f8d-accf-e94b47a05674",
+          "occurred_at_utc": "2026-11-27T00:58:40.871112+00:00",
+          "event_type": "QODER_RUN_STARTED",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-8261cbbe-8261-4956-9e45-ccf743451321",
+          "correlation_id": null,
+          "summary": "Strategy spy-directional started.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "749488f8-19de-470c-8555-e3a85cf64490",
+          "occurred_at_utc": "2026-11-25T14:55:23.245963+00:00",
+          "event_type": "RISK_MONITOR_RESULT",
+          "source": "risk_monitor",
+          "run_id": null,
+          "correlation_id": null,
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "02396833-a1a5-469d-bacf-9b59a8d937eb",
+          "occurred_at_utc": "2026-11-25T14:55:23.245963+00:00",
+          "event_type": "RISK_BREACH",
+          "source": "risk_monitor",
+          "run_id": null,
+          "correlation_id": null,
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "e1b46eec-43c8-4bde-b519-f4700930f9fe",
+          "occurred_at_utc": "2026-11-25T14:55:23.245963+00:00",
+          "event_type": "RECONCILIATION_MISMATCH",
+          "source": "reconciler",
+          "run_id": null,
+          "correlation_id": "spy-directional-risk-v3-2026-11-20-SH-BUY",
+          "summary": "Reconciliation Mismatch.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "adb9dd70-c10b-466a-a1a4-94158648d323",
+          "occurred_at_utc": "2026-11-24T14:45:03.285136+00:00",
+          "event_type": "RISK_MONITOR_RESULT",
+          "source": "risk_monitor",
+          "run_id": null,
+          "correlation_id": null,
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "e5abb897-46ce-4bad-a01c-39df08b30fab",
+          "occurred_at_utc": "2026-11-24T14:45:03.285136+00:00",
+          "event_type": "RISK_BREACH",
+          "source": "risk_monitor",
+          "run_id": null,
+          "correlation_id": null,
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "ab5b57f2-1214-4db6-abff-740a0e1655ba",
+          "occurred_at_utc": "2026-11-24T14:45:03.285136+00:00",
+          "event_type": "RECONCILIATION_MISMATCH",
+          "source": "reconciler",
+          "run_id": null,
+          "correlation_id": "spy-directional-risk-v3-2026-11-20-SH-BUY",
+          "summary": "Reconciliation Mismatch.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "bef57f6c-bfd8-4d58-b761-6adaf2146bcb",
+          "occurred_at_utc": "2026-11-24T00:48:32.825194+00:00",
+          "event_type": "QODER_RUN_COMPLETED",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-076a73ac-4a56-418e-bdfa-978a50a60760",
+          "correlation_id": null,
+          "summary": "Outcome POLICY_REJECTED; 3 agent sessions.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "03d89e43-75ee-4609-968c-e8f48a93fa1f",
+          "occurred_at_utc": "2026-11-24T00:48:24.419916+00:00",
+          "event_type": "QODER_TOOL_RESULT",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-076a73ac-4a56-418e-bdfa-978a50a60760",
+          "correlation_id": "evt_00wexcqpl60ao3xsfm9j",
+          "summary": "CURRENT_MARKET_READ_ONLY tool result; proposal=none.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "73590f73-26c0-4483-821f-332ab767d03b",
+          "occurred_at_utc": "2026-11-24T00:48:17.364000+00:00",
+          "event_type": "QODER_TOOL_RESULT",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-076a73ac-4a56-418e-bdfa-978a50a60760",
+          "correlation_id": "evt_00wexcgb2v9j4u85t1te",
+          "summary": "CURRENT_MARKET_READ_ONLY tool result; proposal=present.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "ea52b0e2-4f08-4caf-a447-e25e6f13631c",
+          "occurred_at_utc": "2026-11-24T00:48:14.078082+00:00",
+          "event_type": "QODER_RUN_STARTED",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-076a73ac-4a56-418e-bdfa-978a50a60760",
+          "correlation_id": null,
+          "summary": "Strategy spy-directional started.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "cbb4ef46-65a5-4d98-97ce-7946c1968a63",
+          "occurred_at_utc": "2026-11-23T14:35:04.718356+00:00",
+          "event_type": "AUTO_PAPER_EXECUTION_RUN",
+          "source": "auto_paper_executor",
+          "run_id": "dryrun-20261123T143504Z-spy-directional",
+          "correlation_id": "spy-directional-risk-v3-2026-11-20-SH-BUY",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "81fea384-8b65-430a-985d-07b83fb8037e",
+          "occurred_at_utc": "2026-11-23T14:35:04.718356+00:00",
+          "event_type": "RECONCILIATION_MISMATCH",
+          "source": "reconciler",
+          "run_id": null,
+          "correlation_id": "spy-directional-risk-v3-2026-11-20-SH-BUY",
+          "summary": "Reconciliation Mismatch.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "a1204b95-4c23-46ef-a0e1-6e8c8ecaaaa3",
+          "occurred_at_utc": "2026-11-23T14:35:04.718356+00:00",
+          "event_type": "ORDER_UNKNOWN",
+          "source": "execution_service",
+          "run_id": "dryrun-20261123T143504Z-spy-directional",
+          "correlation_id": "spy-directional-risk-v3-2026-11-20-SH-BUY",
+          "summary": "Order Unknown ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "67ca5f7c-69f3-47f4-a3b8-3a6ccf32a2d3",
+          "occurred_at_utc": "2026-11-23T14:35:04.718356+00:00",
+          "event_type": "ORDER_SUBMISSION_STARTED",
+          "source": "execution_service",
+          "run_id": "dryrun-20261123T143504Z-spy-directional",
+          "correlation_id": "spy-directional-risk-v3-2026-11-20-SH-BUY",
+          "summary": "Order Submission Started ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "1425e600-bd35-40d1-9830-07df97c8715c",
+          "occurred_at_utc": "2026-11-23T14:35:04.718356+00:00",
+          "event_type": "POLICY_APPROVED",
+          "source": "risk_gate",
+          "run_id": "dryrun-20261123T143504Z-spy-directional",
+          "correlation_id": "spy-directional-risk-v3-2026-11-20-SH-BUY",
+          "summary": "Risk decision APPROVE.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "c97d7dbc-f7fc-4a6f-86dc-b42c6740161b",
+          "occurred_at_utc": "2026-11-23T14:35:04.718356+00:00",
+          "event_type": "PROPOSAL_CREATED",
+          "source": "trading_service",
+          "run_id": "dryrun-20261123T143504Z-spy-directional",
+          "correlation_id": "spy-directional-risk-v3-2026-11-20-SH-BUY",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "b8fb3215-ab09-48bc-bf44-d92e4d9bedf6",
+          "occurred_at_utc": "2026-11-23T14:35:04.718356+00:00",
+          "event_type": "AUTO_PAPER_DECISION",
+          "source": "auto_paper_executor",
+          "run_id": "dryrun-20261123T143504Z-spy-directional",
+          "correlation_id": "spy-directional-risk-v3-2026-11-20-SH-BUY",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "a1cef6f8-4be0-4d7b-bfd3-5811208b14f8",
+          "occurred_at_utc": "2026-11-23T14:35:04.718356+00:00",
+          "event_type": "AUTO_PAPER_ENTRY",
+          "source": "auto_paper_executor",
+          "run_id": null,
+          "correlation_id": null,
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "858312fc-dc9d-4c81-9438-93f39410fe65",
+          "occurred_at_utc": "2026-11-20T21:20:32.356683+00:00",
+          "event_type": "QODER_RUN_COMPLETED",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-00008c93-249e-41e4-94b0-e65973092316",
+          "correlation_id": null,
+          "summary": "Outcome POLICY_REJECTED; 3 agent sessions.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "80b09b50-3b23-4c52-a306-21941436ba56",
+          "occurred_at_utc": "2026-11-20T21:20:25.026929+00:00",
+          "event_type": "QODER_TOOL_RESULT",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-00008c93-249e-41e4-94b0-e65973092316",
+          "correlation_id": "evt_00w3pfjydjdhcq8sqxzq",
+          "summary": "CURRENT_MARKET_READ_ONLY tool result; proposal=none.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "802828c8-cf34-450f-8ab9-ce7b1f2eaebd",
+          "occurred_at_utc": "2026-11-20T21:20:16.748588+00:00",
+          "event_type": "QODER_TOOL_RESULT",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-00008c93-249e-41e4-94b0-e65973092316",
+          "correlation_id": "evt_00w3pf70nhvcwhbkj82f",
+          "summary": "CURRENT_MARKET_READ_ONLY tool result; proposal=present.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "39dd4071-cbc3-41ce-97ab-e8a608344349",
+          "occurred_at_utc": "2026-11-20T21:20:12.290257+00:00",
+          "event_type": "QODER_RUN_STARTED",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-00008c93-249e-41e4-94b0-e65973092316",
+          "correlation_id": null,
+          "summary": "Strategy spy-directional started.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "9a115134-a381-4af0-a12a-86127ccd7983",
+          "occurred_at_utc": "2026-11-20T20:20:44.293047+00:00",
+          "event_type": "QODER_RUN_COMPLETED",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-c5f200b4-95ba-4e49-922f-da06da4d090b",
+          "correlation_id": null,
+          "summary": "Outcome HOLD; 3 agent sessions.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "b90eec16-710f-47ab-b3a2-27339b50d349",
+          "occurred_at_utc": "2026-11-20T20:20:23.471435+00:00",
+          "event_type": "QODER_TOOL_RESULT",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-c5f200b4-95ba-4e49-922f-da06da4d090b",
+          "correlation_id": "evt_00w3k2uylylts3doskfd",
+          "summary": "CURRENT_MARKET_READ_ONLY tool result; proposal=none.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "d413fa68-92c7-4aed-a337-9c2239ccdeee",
+          "occurred_at_utc": "2026-11-20T20:20:18.188875+00:00",
+          "event_type": "QODER_RUN_STARTED",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-c5f200b4-95ba-4e49-922f-da06da4d090b",
+          "correlation_id": null,
+          "summary": "Strategy spy-directional started.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "04128063-d9f8-4467-a358-5cbf75d52e36",
+          "occurred_at_utc": "2026-11-20T14:45:02.606608+00:00",
+          "event_type": "RISK_MONITOR_RESULT",
+          "source": "risk_monitor",
+          "run_id": null,
+          "correlation_id": null,
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "eb273bdf-0e03-4e4a-935a-f5b83e6567cb",
+          "occurred_at_utc": "2026-11-20T14:45:02.606608+00:00",
+          "event_type": "RECONCILIATION_OK",
+          "source": "reconciler",
+          "run_id": null,
+          "correlation_id": "spy-directional-risk-v3-2026-11-19-SH-BUY",
+          "summary": "Reconciliation Ok.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "57feba15-f8d4-4a2e-821e-e27aa320dad1",
+          "occurred_at_utc": "2026-11-20T14:35:04.578023+00:00",
+          "event_type": "AUTO_PAPER_EXECUTION_RUN",
+          "source": "auto_paper_executor",
+          "run_id": "dryrun-20261120T143504Z-spy-directional",
+          "correlation_id": "spy-directional-risk-v3-2026-11-19-SH-BUY",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "849a29e8-f9f1-4382-8f44-38a1721d1815",
+          "occurred_at_utc": "2026-11-20T14:35:04.578023+00:00",
+          "event_type": "RECONCILIATION_MISMATCH",
+          "source": "reconciler",
+          "run_id": null,
+          "correlation_id": "spy-directional-risk-v3-2026-11-19-SH-BUY",
+          "summary": "Reconciliation Mismatch.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "e1658b59-6aad-44fe-815f-ef4c7ad8b0f8",
+          "occurred_at_utc": "2026-11-20T14:35:04.578023+00:00",
+          "event_type": "RECONCILIATION_MISMATCH",
+          "source": "reconciler",
+          "run_id": "dryrun-20261120T143504Z-spy-directional",
+          "correlation_id": "spy-directional-risk-v3-2026-11-19-SH-BUY",
+          "summary": "Reconciliation Mismatch.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "fe8e5bcf-1379-4f8c-bec2-b0235a7d6a3d",
+          "occurred_at_utc": "2026-11-20T14:35:04.578023+00:00",
+          "event_type": "ORDER_ACKNOWLEDGED",
+          "source": "moomoo_paper",
+          "run_id": "dryrun-20261120T143504Z-spy-directional",
+          "correlation_id": "spy-directional-risk-v3-2026-11-19-SH-BUY",
+          "summary": "Order Acknowledged ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "c21f366e-67cd-4875-ae74-9fe44e849ad1",
+          "occurred_at_utc": "2026-11-20T14:35:04.578023+00:00",
+          "event_type": "ORDER_SUBMISSION_STARTED",
+          "source": "execution_service",
+          "run_id": "dryrun-20261120T143504Z-spy-directional",
+          "correlation_id": "spy-directional-risk-v3-2026-11-19-SH-BUY",
+          "summary": "Order Submission Started ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "648165b2-7d02-4c06-a313-f268aac2c02e",
+          "occurred_at_utc": "2026-11-20T14:35:04.578023+00:00",
+          "event_type": "POLICY_APPROVED",
+          "source": "risk_gate",
+          "run_id": "dryrun-20261120T143504Z-spy-directional",
+          "correlation_id": "spy-directional-risk-v3-2026-11-19-SH-BUY",
+          "summary": "Risk decision APPROVE.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "f8e21a29-8981-4145-9d2a-dacf4b875d60",
+          "occurred_at_utc": "2026-11-20T14:35:04.578023+00:00",
+          "event_type": "PROPOSAL_CREATED",
+          "source": "trading_service",
+          "run_id": "dryrun-20261120T143504Z-spy-directional",
+          "correlation_id": "spy-directional-risk-v3-2026-11-19-SH-BUY",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "b2c53681-a4ad-46d1-8fdf-db2825f8bae2",
+          "occurred_at_utc": "2026-11-20T14:35:04.578023+00:00",
+          "event_type": "AUTO_PAPER_DECISION",
+          "source": "auto_paper_executor",
+          "run_id": "dryrun-20261120T143504Z-spy-directional",
+          "correlation_id": "spy-directional-risk-v3-2026-11-19-SH-BUY",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "102fc150-c5c8-420d-ab69-1f3e577ab988",
+          "occurred_at_utc": "2026-11-20T02:25:30.799500+00:00",
+          "event_type": "AUTO_PAPER_ACTIVATED",
+          "source": "operator-cli",
+          "run_id": null,
+          "correlation_id": null,
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "339728bd-eb5b-4cbf-8b77-4c8a24cc322e",
+          "occurred_at_utc": "2026-11-20T01:52:37.733805+00:00",
+          "event_type": "QODER_RUN_COMPLETED",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-e941874f-cf97-4cce-a479-f238d767ba14",
+          "correlation_id": null,
+          "summary": "Outcome POLICY_REJECTED; 3 agent sessions.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "df58c6da-1e97-4e93-980b-e6d9a5044c7d",
+          "occurred_at_utc": "2026-11-20T01:52:28.408152+00:00",
+          "event_type": "QODER_TOOL_RESULT",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-e941874f-cf97-4cce-a479-f238d767ba14",
+          "correlation_id": "evt_00w0t8vj1fqbkaojck5t",
+          "summary": "CURRENT_MARKET_READ_ONLY tool result; proposal=none.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "a0ced94f-ce0f-4904-954e-ada70a780f35",
+          "occurred_at_utc": "2026-11-20T01:52:19.303857+00:00",
+          "event_type": "QODER_TOOL_RESULT",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-e941874f-cf97-4cce-a479-f238d767ba14",
+          "correlation_id": "evt_00w0t8fk7b75sgqte8rw",
+          "summary": "CURRENT_MARKET_READ_ONLY tool result; proposal=present.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "b1118fa1-38a8-4290-9b53-0a8dcaac85cf",
+          "occurred_at_utc": "2026-11-20T01:52:11.936749+00:00",
+          "event_type": "QODER_RUN_STARTED",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-e941874f-cf97-4cce-a479-f238d767ba14",
+          "correlation_id": null,
+          "summary": "Strategy spy-directional started.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "3126207b-aabd-45b4-adc1-8be95b7d9c59",
+          "occurred_at_utc": "2026-11-20T01:37:42.079904+00:00",
+          "event_type": "APPROVAL_SUPERSEDED",
+          "source": "operator-cli",
+          "run_id": null,
+          "correlation_id": null,
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "65b76177-0dae-45e3-86f3-2943ed27f67c",
+          "occurred_at_utc": "2026-11-20T00:16:12.003794+00:00",
+          "event_type": "QODER_TOOL_RESULT",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-f2300dbe-76db-4266-b32a-7b867ebace5f",
+          "correlation_id": "evt_00w0knp6tuiv4k9rgvd8",
+          "summary": "CURRENT_MARKET_READ_ONLY tool result; proposal=none.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "441dde85-b70a-4aa7-bf22-8754cdb9c3d2",
+          "occurred_at_utc": "2026-11-20T00:16:04.861756+00:00",
+          "event_type": "QODER_TOOL_RESULT",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-f2300dbe-76db-4266-b32a-7b867ebace5f",
+          "correlation_id": "evt_00w0kndd27cao8h5oe4y",
+          "summary": "CURRENT_MARKET_READ_ONLY tool result; proposal=present.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "22163e76-554d-411b-9882-be4f2ba44640",
+          "occurred_at_utc": "2026-11-20T00:16:00.655947+00:00",
+          "event_type": "QODER_RUN_STARTED",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-f2300dbe-76db-4266-b32a-7b867ebace5f",
+          "correlation_id": null,
+          "summary": "Strategy spy-directional started.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "44f8ae55-0ef7-4e6e-a71d-57c89d0d129f",
+          "occurred_at_utc": "2026-11-19T16:21:48.029658+00:00",
+          "event_type": "UNKNOWN_RESOLVED",
+          "source": "resolve_unknown_cli",
+          "run_id": "spy-directional-2026-11-18-SH-BUY-r5",
+          "correlation_id": "spy-directional-2026-11-18-SH-BUY-r5",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "f9777a6c-53fc-48e8-82d8-0aafc81b87ef",
+          "occurred_at_utc": "2026-11-19T16:21:19.692900+00:00",
+          "event_type": "RECONCILIATION_MISMATCH",
+          "source": "reconciler",
+          "run_id": null,
+          "correlation_id": "spy-directional-2026-11-18-SH-BUY-r5",
+          "summary": "Reconciliation Mismatch.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "6363ca4f-a994-44f5-9542-03d792481d25",
+          "occurred_at_utc": "2026-11-19T16:21:17.514009+00:00",
+          "event_type": "ORDER_UNKNOWN",
+          "source": "execution_service",
+          "run_id": "qoder-0f52e80a-8eab-486e-8056-d947b83eff8a",
+          "correlation_id": "spy-directional-2026-11-18-SH-BUY-r5",
+          "summary": "Order Unknown ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "deac4b0c-08c2-49cd-b12e-9b013f4f4c6e",
+          "occurred_at_utc": "2026-11-19T16:21:17.514009+00:00",
+          "event_type": "ORDER_SUBMISSION_STARTED",
+          "source": "execution_service",
+          "run_id": "qoder-0f52e80a-8eab-486e-8056-d947b83eff8a",
+          "correlation_id": "spy-directional-2026-11-18-SH-BUY-r5",
+          "summary": "Order Submission Started ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "2fd33306-ab9a-4b0f-b35c-deb0d1e57f72",
+          "occurred_at_utc": "2026-11-19T16:21:17.514009+00:00",
+          "event_type": "POLICY_APPROVED",
+          "source": "risk_gate",
+          "run_id": "qoder-0f52e80a-8eab-486e-8056-d947b83eff8a",
+          "correlation_id": "spy-directional-2026-11-18-SH-BUY-r5",
+          "summary": "Risk decision APPROVE.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "a822822c-47b4-435c-9658-c9837df7d94b",
+          "occurred_at_utc": "2026-11-19T16:21:17.514009+00:00",
+          "event_type": "PROPOSAL_CREATED",
+          "source": "trading_service",
+          "run_id": "qoder-0f52e80a-8eab-486e-8056-d947b83eff8a",
+          "correlation_id": "spy-directional-2026-11-18-SH-BUY-r5",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "ca076ecd-ac2e-4455-9b90-9807504b4801",
+          "occurred_at_utc": "2026-11-19T16:21:07.673032+00:00",
+          "event_type": "UNKNOWN_RESOLVED",
+          "source": "resolve_unknown_cli",
+          "run_id": "spy-directional-2026-11-18-SH-BUY-r4",
+          "correlation_id": "spy-directional-2026-11-18-SH-BUY-r4",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "61e70603-7a91-4712-970e-39a05df89c81",
+          "occurred_at_utc": "2026-11-19T16:20:29.516746+00:00",
+          "event_type": "RECONCILIATION_MISMATCH",
+          "source": "reconciler",
+          "run_id": null,
+          "correlation_id": "spy-directional-2026-11-18-SH-BUY-r4",
+          "summary": "Reconciliation Mismatch.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "381359e0-df70-4f66-beef-f6ffd29d70a2",
+          "occurred_at_utc": "2026-11-19T16:20:27.255173+00:00",
+          "event_type": "ORDER_UNKNOWN",
+          "source": "execution_service",
+          "run_id": "qoder-0f52e80a-8eab-486e-8056-d947b83eff8a",
+          "correlation_id": "spy-directional-2026-11-18-SH-BUY-r4",
+          "summary": "Order Unknown ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "609023b2-e279-4b68-8170-13aa97d81ed9",
+          "occurred_at_utc": "2026-11-19T16:20:27.255173+00:00",
+          "event_type": "ORDER_SUBMISSION_STARTED",
+          "source": "execution_service",
+          "run_id": "qoder-0f52e80a-8eab-486e-8056-d947b83eff8a",
+          "correlation_id": "spy-directional-2026-11-18-SH-BUY-r4",
+          "summary": "Order Submission Started ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "3989cbcf-6d41-475f-b19c-7ab57900ec72",
+          "occurred_at_utc": "2026-11-19T16:20:27.255173+00:00",
+          "event_type": "POLICY_APPROVED",
+          "source": "risk_gate",
+          "run_id": "qoder-0f52e80a-8eab-486e-8056-d947b83eff8a",
+          "correlation_id": "spy-directional-2026-11-18-SH-BUY-r4",
+          "summary": "Risk decision APPROVE.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "a33a9bdf-44e6-4a14-aeba-8eacdd4c4cc6",
+          "occurred_at_utc": "2026-11-19T16:20:27.255173+00:00",
+          "event_type": "PROPOSAL_CREATED",
+          "source": "trading_service",
+          "run_id": "qoder-0f52e80a-8eab-486e-8056-d947b83eff8a",
+          "correlation_id": "spy-directional-2026-11-18-SH-BUY-r4",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "9a3a022a-ae78-4981-a30f-608dca96a822",
+          "occurred_at_utc": "2026-11-19T16:19:55.097913+00:00",
+          "event_type": "UNKNOWN_RESOLVED",
+          "source": "resolve_unknown_cli",
+          "run_id": "spy-directional-2026-11-18-SH-BUY-r3",
+          "correlation_id": "spy-directional-2026-11-18-SH-BUY-r3",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "15c5a78a-afbb-4099-baf1-00be83d0e79d",
+          "occurred_at_utc": "2026-11-19T16:14:11.658564+00:00",
+          "event_type": "RECONCILIATION_MISMATCH",
+          "source": "reconciler",
+          "run_id": null,
+          "correlation_id": "spy-directional-2026-11-18-SH-BUY-r3",
+          "summary": "Reconciliation Mismatch.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "807dec29-2eee-47a5-a14b-7be7d8e99767",
+          "occurred_at_utc": "2026-11-19T16:14:08.956040+00:00",
+          "event_type": "ORDER_UNKNOWN",
+          "source": "execution_service",
+          "run_id": "qoder-0f52e80a-8eab-486e-8056-d947b83eff8a",
+          "correlation_id": "spy-directional-2026-11-18-SH-BUY-r3",
+          "summary": "Order Unknown ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "c93797cd-8889-4da9-bdba-13dfc31d39a4",
+          "occurred_at_utc": "2026-11-19T16:14:08.956040+00:00",
+          "event_type": "ORDER_SUBMISSION_STARTED",
+          "source": "execution_service",
+          "run_id": "qoder-0f52e80a-8eab-486e-8056-d947b83eff8a",
+          "correlation_id": "spy-directional-2026-11-18-SH-BUY-r3",
+          "summary": "Order Submission Started ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "40eb1029-fbff-4b26-944e-63e017ee8608",
+          "occurred_at_utc": "2026-11-19T16:14:08.956040+00:00",
+          "event_type": "POLICY_APPROVED",
+          "source": "risk_gate",
+          "run_id": "qoder-0f52e80a-8eab-486e-8056-d947b83eff8a",
+          "correlation_id": "spy-directional-2026-11-18-SH-BUY-r3",
+          "summary": "Risk decision APPROVE.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "a9b35781-07fd-48e1-9776-a222c4093468",
+          "occurred_at_utc": "2026-11-19T16:14:08.956040+00:00",
+          "event_type": "PROPOSAL_CREATED",
+          "source": "trading_service",
+          "run_id": "qoder-0f52e80a-8eab-486e-8056-d947b83eff8a",
+          "correlation_id": "spy-directional-2026-11-18-SH-BUY-r3",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "8702015a-3d03-4899-84b4-cd1a23687cd6",
+          "occurred_at_utc": "2026-11-19T16:13:49.503184+00:00",
+          "event_type": "UNKNOWN_RESOLVED",
+          "source": "resolve_unknown_cli",
+          "run_id": "spy-directional-2026-11-18-SH-BUY-r2",
+          "correlation_id": "spy-directional-2026-11-18-SH-BUY-r2",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "9e4ac111-11c9-47c6-b25f-0701e4b66096",
+          "occurred_at_utc": "2026-11-19T16:11:26.418798+00:00",
+          "event_type": "RECONCILIATION_MISMATCH",
+          "source": "reconciler",
+          "run_id": null,
+          "correlation_id": "spy-directional-2026-11-18-SH-BUY-r2",
+          "summary": "Reconciliation Mismatch.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "35ec4670-35a9-4df3-9d6d-0a8309988f75",
+          "occurred_at_utc": "2026-11-19T16:11:24.155965+00:00",
+          "event_type": "ORDER_UNKNOWN",
+          "source": "execution_service",
+          "run_id": "qoder-0f52e80a-8eab-486e-8056-d947b83eff8a",
+          "correlation_id": "spy-directional-2026-11-18-SH-BUY-r2",
+          "summary": "Order Unknown ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "2d1ca97e-1158-4263-97c9-5449cc24da68",
+          "occurred_at_utc": "2026-11-19T16:11:24.155965+00:00",
+          "event_type": "ORDER_SUBMISSION_STARTED",
+          "source": "execution_service",
+          "run_id": "qoder-0f52e80a-8eab-486e-8056-d947b83eff8a",
+          "correlation_id": "spy-directional-2026-11-18-SH-BUY-r2",
+          "summary": "Order Submission Started ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "c96f780a-244c-46ca-b2a0-f71bc44356cd",
+          "occurred_at_utc": "2026-11-19T16:11:24.155965+00:00",
+          "event_type": "POLICY_APPROVED",
+          "source": "risk_gate",
+          "run_id": "qoder-0f52e80a-8eab-486e-8056-d947b83eff8a",
+          "correlation_id": "spy-directional-2026-11-18-SH-BUY-r2",
+          "summary": "Risk decision APPROVE.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "95bc7a97-1c9c-4f7e-923d-8a12d0279fca",
+          "occurred_at_utc": "2026-11-19T16:11:24.155965+00:00",
+          "event_type": "PROPOSAL_CREATED",
+          "source": "trading_service",
+          "run_id": "qoder-0f52e80a-8eab-486e-8056-d947b83eff8a",
+          "correlation_id": "spy-directional-2026-11-18-SH-BUY-r2",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "aaecf7e8-55a8-4bee-b430-042b01b0374a",
+          "occurred_at_utc": "2026-11-19T16:10:05.588386+00:00",
+          "event_type": "UNKNOWN_RESOLVED",
+          "source": "resolve_unknown_cli",
+          "run_id": "spy-directional-2026-11-18-SH-BUY",
+          "correlation_id": "spy-directional-2026-11-18-SH-BUY",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "a03fbf29-84cb-4129-b3b9-c0fc27c36bbf",
+          "occurred_at_utc": "2026-11-19T15:56:14.687430+00:00",
+          "event_type": "RECONCILIATION_MISMATCH",
+          "source": "reconciler",
+          "run_id": null,
+          "correlation_id": "spy-directional-2026-11-18-SH-BUY",
+          "summary": "Reconciliation Mismatch.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "0eead29d-9861-40b7-a541-ae3b28195b99",
+          "occurred_at_utc": "2026-11-19T15:56:05.856294+00:00",
+          "event_type": "RECONCILIATION_MISMATCH",
+          "source": "reconciler",
+          "run_id": null,
+          "correlation_id": "spy-directional-2026-11-18-SH-BUY",
+          "summary": "Reconciliation Mismatch.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "99cd0e90-77dd-4298-9a23-90ff0a236259",
+          "occurred_at_utc": "2026-11-19T15:56:03.649636+00:00",
+          "event_type": "ORDER_UNKNOWN",
+          "source": "execution_service",
+          "run_id": "qoder-0f52e80a-8eab-486e-8056-d947b83eff8a",
+          "correlation_id": "spy-directional-2026-11-18-SH-BUY",
+          "summary": "Order Unknown ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "777c08ac-b43c-430d-899c-389ad7d674f6",
+          "occurred_at_utc": "2026-11-19T15:56:03.649636+00:00",
+          "event_type": "ORDER_SUBMISSION_STARTED",
+          "source": "execution_service",
+          "run_id": "qoder-0f52e80a-8eab-486e-8056-d947b83eff8a",
+          "correlation_id": "spy-directional-2026-11-18-SH-BUY",
+          "summary": "Order Submission Started ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "11c06301-a4f1-4d16-9389-e190288f959b",
+          "occurred_at_utc": "2026-11-19T15:56:03.649636+00:00",
+          "event_type": "POLICY_APPROVED",
+          "source": "risk_gate",
+          "run_id": "qoder-0f52e80a-8eab-486e-8056-d947b83eff8a",
+          "correlation_id": "spy-directional-2026-11-18-SH-BUY",
+          "summary": "Risk decision APPROVE.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "9214e9db-9745-4a10-bd80-f4d4235c4958",
+          "occurred_at_utc": "2026-11-19T15:56:03.649636+00:00",
+          "event_type": "PROPOSAL_CREATED",
+          "source": "trading_service",
+          "run_id": "qoder-0f52e80a-8eab-486e-8056-d947b83eff8a",
+          "correlation_id": "spy-directional-2026-11-18-SH-BUY",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "40d6a032-b636-4cad-8e8e-c18091c365bc",
+          "occurred_at_utc": "2026-11-19T15:29:34.462346+00:00",
+          "event_type": "QODER_RUN_COMPLETED",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-0f52e80a-8eab-486e-8056-d947b83eff8a",
+          "correlation_id": null,
+          "summary": "Outcome POLICY_REJECTED; 3 agent sessions.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "7e191873-e133-4c0d-a6c1-4e8f9489d2b5",
+          "occurred_at_utc": "2026-11-19T15:29:27.177818+00:00",
+          "event_type": "QODER_TOOL_RESULT",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-0f52e80a-8eab-486e-8056-d947b83eff8a",
+          "correlation_id": "evt_00vz9o25s7myoc0kji7m",
+          "summary": "CURRENT_MARKET_READ_ONLY tool result; proposal=none.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "e7b503fc-1f6a-4e68-a3d5-5477072b7a58",
+          "occurred_at_utc": "2026-11-19T15:29:19.972422+00:00",
+          "event_type": "QODER_TOOL_RESULT",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-0f52e80a-8eab-486e-8056-d947b83eff8a",
+          "correlation_id": "evt_00vz9npwm6n0guusgbge",
+          "summary": "CURRENT_MARKET_READ_ONLY tool result; proposal=present.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "654421b1-5c8f-4259-919b-4143e6a76070",
+          "occurred_at_utc": "2026-11-19T15:29:14.534765+00:00",
+          "event_type": "QODER_RUN_STARTED",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-0f52e80a-8eab-486e-8056-d947b83eff8a",
+          "correlation_id": null,
+          "summary": "Strategy spy-directional started.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "0be1411f-99c5-44c7-8a72-45274f0f71a9",
+          "occurred_at_utc": "2026-11-19T14:55:11.528811+00:00",
+          "event_type": "QODER_RUN_COMPLETED",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-4e73fe0c-6d70-4722-84ac-aaf0f9dc1b3e",
+          "correlation_id": null,
+          "summary": "Outcome POLICY_REJECTED; 3 agent sessions.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "a63458e1-96ae-4872-975d-7fb383231a3e",
+          "occurred_at_utc": "2026-11-19T14:55:03.209829+00:00",
+          "event_type": "QODER_TOOL_RESULT",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-4e73fe0c-6d70-4722-84ac-aaf0f9dc1b3e",
+          "correlation_id": "evt_00vz6llqarwn4qp2jyr0",
+          "summary": "CURRENT_MARKET_READ_ONLY tool result; proposal=none.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "5a85f0d4-9d99-4770-ae80-41cd80779b56",
+          "occurred_at_utc": "2026-11-19T14:54:54.047116+00:00",
+          "event_type": "QODER_TOOL_RESULT",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-4e73fe0c-6d70-4722-84ac-aaf0f9dc1b3e",
+          "correlation_id": "evt_00vz6l5u3ijuokdygqg9",
+          "summary": "CURRENT_MARKET_READ_ONLY tool result; proposal=present.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "2ea422a0-88bd-458e-b962-de583e2d1bdc",
+          "occurred_at_utc": "2026-11-19T14:54:48.369138+00:00",
+          "event_type": "QODER_RUN_STARTED",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-4e73fe0c-6d70-4722-84ac-aaf0f9dc1b3e",
+          "correlation_id": null,
+          "summary": "Strategy spy-directional started.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "e5ebc618-6abd-4c21-88bc-a64a64b58fef",
+          "occurred_at_utc": "2026-11-19T14:45:03.256110+00:00",
+          "event_type": "RISK_MONITOR_RESULT",
+          "source": "risk_monitor",
+          "run_id": null,
+          "correlation_id": null,
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "1040cdb8-671c-4330-8f85-12a3e159e679",
+          "occurred_at_utc": "2026-11-19T01:45:26.091008+00:00",
+          "event_type": "QODER_RUN_COMPLETED",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-6316a9da-02c9-49ec-982e-2366d1ca20b2",
+          "correlation_id": null,
+          "summary": "Outcome POLICY_REJECTED; 3 agent sessions.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "538d62c1-a40f-4b20-8ad9-5f049df082f9",
+          "occurred_at_utc": "2026-11-19T01:45:15.679015+00:00",
+          "event_type": "QODER_TOOL_RESULT",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-6316a9da-02c9-49ec-982e-2366d1ca20b2",
+          "correlation_id": "evt_00vx856dcly4gna1km0k",
+          "summary": "CURRENT_MARKET_READ_ONLY tool result; proposal=none.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "cf0c083d-bdda-42ea-87b9-70bef3120c2a",
+          "occurred_at_utc": "2026-11-19T01:45:05.275363+00:00",
+          "event_type": "QODER_TOOL_RESULT",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-6316a9da-02c9-49ec-982e-2366d1ca20b2",
+          "correlation_id": "evt_00vx84qs1ds01do4fh1s",
+          "summary": "CURRENT_MARKET_READ_ONLY tool result; proposal=present.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "6d6a73fa-fd7c-44b2-9b9d-83fc7796ba38",
+          "occurred_at_utc": "2026-11-19T01:44:59.692521+00:00",
+          "event_type": "QODER_RUN_STARTED",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-6316a9da-02c9-49ec-982e-2366d1ca20b2",
+          "correlation_id": null,
+          "summary": "Strategy spy-directional started.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "0ce93956-5104-49b1-bcf7-26179a9b99af",
+          "occurred_at_utc": "2026-11-19T01:33:32.928424+00:00",
+          "event_type": "LEDGER_REPAIR",
+          "source": "operator_repair",
+          "run_id": null,
+          "correlation_id": null,
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "06e5893d-0a4d-4d55-ba37-fd7351c93e9b",
+          "occurred_at_utc": "2026-11-18T17:10:01.376330+00:00",
+          "event_type": "RISK_MONITOR_RESULT",
+          "source": "risk_monitor",
+          "run_id": null,
+          "correlation_id": null,
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "c270cdb4-0a2d-4317-a4d0-3f3f6dcdde3c",
+          "occurred_at_utc": "2026-11-18T23:58:11.666824+00:00",
+          "event_type": "AUTO_PAPER_ACTIVATED",
+          "source": "operator-cli",
+          "run_id": null,
+          "correlation_id": null,
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "69f26e99-d908-4ec9-bd58-5b1d5b05dda9",
+          "occurred_at_utc": "2026-11-18T17:07:36.891722+00:00",
+          "event_type": "RISK_MONITOR_RESULT",
+          "source": "risk_monitor",
+          "run_id": null,
+          "correlation_id": null,
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "432a9529-3b36-4773-813d-5c06303b9afd",
+          "occurred_at_utc": "2026-11-18T16:03:10.167147+00:00",
+          "event_type": "AUTO_PAPER_ACTIVATED",
+          "source": "operator-cli",
+          "run_id": null,
+          "correlation_id": null,
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "27ec0abd-5d30-45e5-a94c-61bd14e525f1",
+          "occurred_at_utc": "2026-11-18T15:51:00.966580+00:00",
+          "event_type": "QODER_RUN_COMPLETED",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-12bd7001-ee8a-4d65-b94e-7c3075140b32",
+          "correlation_id": null,
+          "summary": "Outcome POLICY_REJECTED; 3 agent sessions.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "7562af58-98bb-42d7-9ee3-7da87abe3c52",
+          "occurred_at_utc": "2026-11-18T15:50:48.532448+00:00",
+          "event_type": "QODER_TOOL_RESULT",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-12bd7001-ee8a-4d65-b94e-7c3075140b32",
+          "correlation_id": "evt_00vvr494hua68qkwyt6h",
+          "summary": "CURRENT_MARKET_READ_ONLY tool result; proposal=none.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "155db3da-0e55-4338-91c3-ba50b1d5001f",
+          "occurred_at_utc": "2026-11-18T15:50:41.160056+00:00",
+          "event_type": "QODER_TOOL_RESULT",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-12bd7001-ee8a-4d65-b94e-7c3075140b32",
+          "correlation_id": "evt_00vvr3xc42scg0vprn2z",
+          "summary": "CURRENT_MARKET_READ_ONLY tool result; proposal=present.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "e4912a6b-2e1e-474b-802c-331bb336be0e",
+          "occurred_at_utc": "2026-11-18T15:50:37.722947+00:00",
+          "event_type": "QODER_RUN_STARTED",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-12bd7001-ee8a-4d65-b94e-7c3075140b32",
+          "correlation_id": null,
+          "summary": "Strategy spy-directional started.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "52cbe20a-9d07-4c25-8aba-251514226899",
+          "occurred_at_utc": "2026-11-18T14:45:58.545061+00:00",
+          "event_type": "RECONCILIATION_OK",
+          "source": "reconciler",
+          "run_id": null,
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Reconciliation Ok.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "e8736fcd-3956-445b-9060-d992eba0217a",
+          "occurred_at_utc": "2026-11-18T14:45:22.056583+00:00",
+          "event_type": "RECONCILIATION_MISMATCH",
+          "source": "reconciler",
+          "run_id": null,
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Reconciliation Mismatch.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "7de6b544-5442-4cd9-ae56-311337c88699",
+          "occurred_at_utc": "2026-11-18T14:45:19.119526+00:00",
+          "event_type": "RECONCILIATION_MISMATCH",
+          "source": "reconciler",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Reconciliation Mismatch.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "9e78caff-5b72-43ac-bdf2-8951dfb436b5",
+          "occurred_at_utc": "2026-11-18T14:45:19.119526+00:00",
+          "event_type": "ORDER_ACKNOWLEDGED",
+          "source": "moomoo_paper",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Order Acknowledged ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "14fac095-2810-4371-a91c-33b277b1f3a1",
+          "occurred_at_utc": "2026-11-18T14:45:19.119526+00:00",
+          "event_type": "ORDER_SUBMISSION_STARTED",
+          "source": "execution_service",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Order Submission Started ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "bce9ec2d-d920-4646-8f66-1ea4189f6d02",
+          "occurred_at_utc": "2026-11-18T14:45:19.119526+00:00",
+          "event_type": "POLICY_APPROVED",
+          "source": "risk_gate",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Risk decision APPROVE.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "5a183aae-790a-4273-a7d5-5fc20669c026",
+          "occurred_at_utc": "2026-11-18T14:45:19.119526+00:00",
+          "event_type": "PROPOSAL_CREATED",
+          "source": "trading_service",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "b2f19bd1-682d-4911-882f-72dd0d10b1c0",
+          "occurred_at_utc": "2026-11-18T14:42:45.671589+00:00",
+          "event_type": "POLICY_REJECTED",
+          "source": "risk_gate",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Risk decision REJECT; rules R009.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "c9e18e51-7ebf-4940-a39e-5bcbbf218259",
+          "occurred_at_utc": "2026-11-18T14:42:45.671589+00:00",
+          "event_type": "EXECUTION_BLOCKED",
+          "source": "trading_service",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "3cca00ea-3319-404d-acff-64b583f389cc",
+          "occurred_at_utc": "2026-11-18T14:42:45.671589+00:00",
+          "event_type": "POLICY_APPROVED",
+          "source": "risk_gate",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Risk decision APPROVE.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "f20d95f8-7394-44de-a587-6956b0fc096e",
+          "occurred_at_utc": "2026-11-18T14:42:45.671589+00:00",
+          "event_type": "PROPOSAL_CREATED",
+          "source": "trading_service",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "06db8052-a307-4420-8c0e-8bd53fb8799e",
+          "occurred_at_utc": "2026-11-18T14:42:39.747648+00:00",
+          "event_type": "POLICY_REJECTED",
+          "source": "risk_gate",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Risk decision REJECT; rules R009.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "e7cfcf57-74bb-4f8a-8f53-2611bac0a40d",
+          "occurred_at_utc": "2026-11-18T14:42:39.747648+00:00",
+          "event_type": "EXECUTION_BLOCKED",
+          "source": "trading_service",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "d9a63e3c-016d-42d0-b627-5125f8091795",
+          "occurred_at_utc": "2026-11-18T14:42:39.747648+00:00",
+          "event_type": "POLICY_APPROVED",
+          "source": "risk_gate",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Risk decision APPROVE.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "085487b2-efc8-499b-8454-e1f50926e6d0",
+          "occurred_at_utc": "2026-11-18T14:42:39.747648+00:00",
+          "event_type": "PROPOSAL_CREATED",
+          "source": "trading_service",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "144fe763-57b0-480e-aa64-d4058c0cec57",
+          "occurred_at_utc": "2026-11-18T14:42:32.372657+00:00",
+          "event_type": "POLICY_REJECTED",
+          "source": "risk_gate",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Risk decision REJECT; rules R009.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "b2aec4ab-d7ad-4cd7-b192-04f589d68429",
+          "occurred_at_utc": "2026-11-18T14:42:32.372657+00:00",
+          "event_type": "EXECUTION_BLOCKED",
+          "source": "trading_service",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "90d96079-758a-4bf8-9a65-c869274ff297",
+          "occurred_at_utc": "2026-11-18T14:42:32.372657+00:00",
+          "event_type": "POLICY_APPROVED",
+          "source": "risk_gate",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Risk decision APPROVE.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "9680cae8-0eb2-4e20-b281-e82ff1f873e6",
+          "occurred_at_utc": "2026-11-18T14:42:32.372657+00:00",
+          "event_type": "PROPOSAL_CREATED",
+          "source": "trading_service",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "5aaff703-c9c4-4e94-874f-4170d1153906",
+          "occurred_at_utc": "2026-11-18T14:42:26.038380+00:00",
+          "event_type": "POLICY_REJECTED",
+          "source": "risk_gate",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Risk decision REJECT; rules R009.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "6851bd96-40bd-4db3-8424-29f934ac602c",
+          "occurred_at_utc": "2026-11-18T14:42:26.038380+00:00",
+          "event_type": "EXECUTION_BLOCKED",
+          "source": "trading_service",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "82ae0aea-c0cb-483b-a6b1-6a43e360ea6d",
+          "occurred_at_utc": "2026-11-18T14:42:26.038380+00:00",
+          "event_type": "POLICY_APPROVED",
+          "source": "risk_gate",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Risk decision APPROVE.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "db1f8799-66fc-462f-8b57-c23b0af4fff6",
+          "occurred_at_utc": "2026-11-18T14:42:26.038380+00:00",
+          "event_type": "PROPOSAL_CREATED",
+          "source": "trading_service",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "e992d518-cd09-48b1-875b-56ea5d196cb1",
+          "occurred_at_utc": "2026-11-18T14:42:20.108841+00:00",
+          "event_type": "POLICY_REJECTED",
+          "source": "risk_gate",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Risk decision REJECT; rules R009.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "3913818a-9612-4cc1-9000-9c97e26f8181",
+          "occurred_at_utc": "2026-11-18T14:42:20.108841+00:00",
+          "event_type": "EXECUTION_BLOCKED",
+          "source": "trading_service",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "c079020f-3836-4977-a9c7-ce2d52538b8f",
+          "occurred_at_utc": "2026-11-18T14:42:20.108841+00:00",
+          "event_type": "POLICY_APPROVED",
+          "source": "risk_gate",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Risk decision APPROVE.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "43fcf427-7752-4fe6-86e2-131a46a109df",
+          "occurred_at_utc": "2026-11-18T14:42:20.108841+00:00",
+          "event_type": "PROPOSAL_CREATED",
+          "source": "trading_service",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "c1b7a9e6-f162-45ab-8ecf-7e0da51488dd",
+          "occurred_at_utc": "2026-11-18T14:42:13.834045+00:00",
+          "event_type": "POLICY_REJECTED",
+          "source": "risk_gate",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Risk decision REJECT; rules R009.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "7a54b89b-3d34-4275-8308-5c7bb03588a2",
+          "occurred_at_utc": "2026-11-18T14:42:13.834045+00:00",
+          "event_type": "EXECUTION_BLOCKED",
+          "source": "trading_service",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "bacb9e4d-c8d9-44a2-a4dc-d783be0c0133",
+          "occurred_at_utc": "2026-11-18T14:42:13.834045+00:00",
+          "event_type": "POLICY_APPROVED",
+          "source": "risk_gate",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Risk decision APPROVE.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "3dc5fead-80ea-4dca-9a65-f2ee26d488f7",
+          "occurred_at_utc": "2026-11-18T14:42:13.834045+00:00",
+          "event_type": "PROPOSAL_CREATED",
+          "source": "trading_service",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "eef4236d-c9e1-4cdb-b814-e36c5ddd103f",
+          "occurred_at_utc": "2026-11-18T14:42:07.873937+00:00",
+          "event_type": "POLICY_REJECTED",
+          "source": "risk_gate",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Risk decision REJECT; rules R009.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "d696fcd3-0c64-4b13-a246-fb961d11e464",
+          "occurred_at_utc": "2026-11-18T14:42:07.873937+00:00",
+          "event_type": "EXECUTION_BLOCKED",
+          "source": "trading_service",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "52b5f701-79a3-4b79-8cf7-f1a2b380aaac",
+          "occurred_at_utc": "2026-11-18T14:42:07.873937+00:00",
+          "event_type": "POLICY_APPROVED",
+          "source": "risk_gate",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Risk decision APPROVE.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "001be468-5f74-480e-9279-84536348f512",
+          "occurred_at_utc": "2026-11-18T14:42:07.873937+00:00",
+          "event_type": "PROPOSAL_CREATED",
+          "source": "trading_service",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "a3d6de9f-6a6a-41fd-8c74-5d4286ab7127",
+          "occurred_at_utc": "2026-11-18T14:42:01.747475+00:00",
+          "event_type": "POLICY_REJECTED",
+          "source": "risk_gate",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Risk decision REJECT; rules R009.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "c7f465db-2079-4854-8e94-b36a62e251f0",
+          "occurred_at_utc": "2026-11-18T14:42:01.747475+00:00",
+          "event_type": "EXECUTION_BLOCKED",
+          "source": "trading_service",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "53714127-3449-4e86-993d-e3300950b1e8",
+          "occurred_at_utc": "2026-11-18T14:42:01.747475+00:00",
+          "event_type": "POLICY_APPROVED",
+          "source": "risk_gate",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Risk decision APPROVE.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "fdff5e1f-9ac9-45b6-a636-7724effc2829",
+          "occurred_at_utc": "2026-11-18T14:42:01.747475+00:00",
+          "event_type": "PROPOSAL_CREATED",
+          "source": "trading_service",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "91468565-5a82-446e-a195-3a03ada2dc06",
+          "occurred_at_utc": "2026-11-18T14:41:55.850340+00:00",
+          "event_type": "POLICY_REJECTED",
+          "source": "risk_gate",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Risk decision REJECT; rules R009.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "6cef4960-b75e-42e4-9ee0-58e9d0970f66",
+          "occurred_at_utc": "2026-11-18T14:41:55.850340+00:00",
+          "event_type": "EXECUTION_BLOCKED",
+          "source": "trading_service",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "c370b64c-951e-454b-9745-646c7ea1d330",
+          "occurred_at_utc": "2026-11-18T14:41:55.850340+00:00",
+          "event_type": "POLICY_APPROVED",
+          "source": "risk_gate",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Risk decision APPROVE.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "a7841ab3-e1a6-41df-bf87-597604caf3a8",
+          "occurred_at_utc": "2026-11-18T14:41:55.850340+00:00",
+          "event_type": "PROPOSAL_CREATED",
+          "source": "trading_service",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "8aba3174-b590-4ef7-b033-8cf83fad0c1a",
+          "occurred_at_utc": "2026-11-18T14:41:49.825460+00:00",
+          "event_type": "POLICY_REJECTED",
+          "source": "risk_gate",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Risk decision REJECT; rules R009.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "e694312a-a639-4c7f-a5bc-303442dcd796",
+          "occurred_at_utc": "2026-11-18T14:41:49.825460+00:00",
+          "event_type": "EXECUTION_BLOCKED",
+          "source": "trading_service",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "33c0bafb-527c-4684-b9b4-46955b0bdfd9",
+          "occurred_at_utc": "2026-11-18T14:41:49.825460+00:00",
+          "event_type": "POLICY_APPROVED",
+          "source": "risk_gate",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Risk decision APPROVE.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "928c9c28-8fac-4d78-86d8-afc51d4c77d5",
+          "occurred_at_utc": "2026-11-18T14:41:49.825460+00:00",
+          "event_type": "PROPOSAL_CREATED",
+          "source": "trading_service",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "518a075a-e148-4afc-9e40-14a20ce0a0d0",
+          "occurred_at_utc": "2026-11-18T14:40:49.803605+00:00",
+          "event_type": "POLICY_REJECTED",
+          "source": "risk_gate",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Risk decision REJECT; rules R009.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "16df9e24-d3b8-4d09-979a-fe9d34f05509",
+          "occurred_at_utc": "2026-11-18T14:40:49.803605+00:00",
+          "event_type": "EXECUTION_BLOCKED",
+          "source": "trading_service",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "a2072352-fb6c-4f1c-ae12-d166bcff15b2",
+          "occurred_at_utc": "2026-11-18T14:40:49.803605+00:00",
+          "event_type": "POLICY_APPROVED",
+          "source": "risk_gate",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Risk decision APPROVE.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "8379a4cb-15fe-41b8-8efc-e9fb7722bdd3",
+          "occurred_at_utc": "2026-11-18T14:40:49.803605+00:00",
+          "event_type": "PROPOSAL_CREATED",
+          "source": "trading_service",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-sell",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "5500b03b-6fee-47c0-a6ac-b480b658fb9c",
+          "occurred_at_utc": "2026-11-18T14:40:10.103553+00:00",
+          "event_type": "RECONCILIATION_OK",
+          "source": "reconciler",
+          "run_id": null,
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-buy",
+          "summary": "Reconciliation Ok.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "ecffb0c2-ff08-4f3c-8c20-809a5ef88e86",
+          "occurred_at_utc": "2026-11-18T14:37:54.558930+00:00",
+          "event_type": "RECONCILIATION_MISMATCH",
+          "source": "reconciler",
+          "run_id": null,
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-buy",
+          "summary": "Reconciliation Mismatch.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "eb893833-1e09-4ef3-be85-2d095f113bac",
+          "occurred_at_utc": "2026-11-18T14:34:05.406451+00:00",
+          "event_type": "RECONCILIATION_MISMATCH",
+          "source": "reconciler",
+          "run_id": null,
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-buy",
+          "summary": "Reconciliation Mismatch.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "41a8d3a8-9fbc-46e8-8538-318dc6eca185",
+          "occurred_at_utc": "2026-11-18T14:33:32.668981+00:00",
+          "event_type": "RECONCILIATION_MISMATCH",
+          "source": "reconciler",
+          "run_id": null,
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-buy",
+          "summary": "Reconciliation Mismatch.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "48f1656e-701e-4141-a106-12db53c572dd",
+          "occurred_at_utc": "2026-11-18T14:33:29.746831+00:00",
+          "event_type": "RECONCILIATION_MISMATCH",
+          "source": "reconciler",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-buy",
+          "summary": "Reconciliation Mismatch.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "e72ae0ed-c80b-4337-a9d8-f38bb3ddb7b1",
+          "occurred_at_utc": "2026-11-18T14:33:29.746831+00:00",
+          "event_type": "ORDER_ACKNOWLEDGED",
+          "source": "moomoo_paper",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-buy",
+          "summary": "Order Acknowledged ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "6e7bcc1a-8e43-4387-aa88-2ecfd35d9ba2",
+          "occurred_at_utc": "2026-11-18T14:33:29.746831+00:00",
+          "event_type": "ORDER_SUBMISSION_STARTED",
+          "source": "execution_service",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-buy",
+          "summary": "Order Submission Started ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "36596b92-4919-45fb-b5e0-9a5cd9da0649",
+          "occurred_at_utc": "2026-11-18T14:33:29.746831+00:00",
+          "event_type": "POLICY_APPROVED",
+          "source": "risk_gate",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-buy",
+          "summary": "Risk decision APPROVE.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "ffb4a458-4414-4b72-bce2-bc92113076b4",
+          "occurred_at_utc": "2026-11-18T14:33:29.746831+00:00",
+          "event_type": "PROPOSAL_CREATED",
+          "source": "trading_service",
+          "run_id": "supervised-paper-order",
+          "correlation_id": "diagnostic-connectivity-2026-11-18-qqq-buy",
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "fa203eac-52f8-4118-a3e8-08d2680838bf",
+          "occurred_at_utc": "2026-11-18T06:56:39.148815+00:00",
+          "event_type": "QODER_RUN_COMPLETED",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-328aefff-7dde-4a98-ac76-99b3e0e33728",
+          "correlation_id": null,
+          "summary": "Outcome POLICY_REJECTED; 3 agent sessions.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "4d1342c8-4787-43a6-bee4-ed4e12c8ec34",
+          "occurred_at_utc": "2026-11-18T06:56:29.227049+00:00",
+          "event_type": "QODER_TOOL_RESULT",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-328aefff-7dde-4a98-ac76-99b3e0e33728",
+          "correlation_id": "evt_00vufg97ypam8a6swyrv",
+          "summary": "CURRENT_MARKET_READ_ONLY tool result; proposal=none.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "cc669fbc-777e-47fd-8356-820b0ee83c24",
+          "occurred_at_utc": "2026-11-18T06:56:17.686312+00:00",
+          "event_type": "QODER_TOOL_RESULT",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-328aefff-7dde-4a98-ac76-99b3e0e33728",
+          "correlation_id": "evt_00vuffs0gexa8p6z08vh",
+          "summary": "CURRENT_MARKET_READ_ONLY tool result; proposal=present.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "c66f2cbb-49cb-45d9-b6db-e6653e1354e8",
+          "occurred_at_utc": "2026-11-18T06:56:10.898069+00:00",
+          "event_type": "QODER_RUN_STARTED",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-328aefff-7dde-4a98-ac76-99b3e0e33728",
+          "correlation_id": null,
+          "summary": "Strategy spy-directional started.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "1fc18959-b404-4cf3-b936-e2d2514c6a5f",
+          "occurred_at_utc": "2026-11-18T05:59:09.238526+00:00",
+          "event_type": "QODER_RUN_COMPLETED",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-62b08de4-d64f-43ab-b044-fe781eae393e",
+          "correlation_id": null,
+          "summary": "Outcome HISTORICAL_POLICY_APPROVAL; 3 agent sessions.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "f9a19c19-4ae0-4b94-9a90-31984df986f3",
+          "occurred_at_utc": "2026-11-18T05:59:00.374667+00:00",
+          "event_type": "QODER_TOOL_RESULT",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-62b08de4-d64f-43ab-b044-fe781eae393e",
+          "correlation_id": "evt_00vuabtwn0b9cctnkg4h",
+          "summary": "HISTORICAL_DRY_RUN tool result; proposal=none.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "cec46784-2789-4bd1-9ac1-fbe8ed05352c",
+          "occurred_at_utc": "2026-11-18T05:58:54.496804+00:00",
+          "event_type": "QODER_TOOL_RESULT",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-62b08de4-d64f-43ab-b044-fe781eae393e",
+          "correlation_id": "evt_00vuabkz4kjk0p3qmgyz",
+          "summary": "HISTORICAL_DRY_RUN tool result; proposal=present.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "949628ca-4a5b-41d3-90ce-c5278652163c",
+          "occurred_at_utc": "2026-11-18T05:58:50.152632+00:00",
+          "event_type": "QODER_RUN_STARTED",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-62b08de4-d64f-43ab-b044-fe781eae393e",
+          "correlation_id": null,
+          "summary": "Strategy directional-event-v2 started.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "4db46a91-c8b9-4174-b099-dc582c9ed0bd",
+          "occurred_at_utc": "2026-11-18T05:58:00.685742+00:00",
+          "event_type": "QODER_RUN_COMPLETED",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-05d6227e-7069-47d3-97b9-d56032d87614",
+          "correlation_id": null,
+          "summary": "Outcome HISTORICAL_POLICY_APPROVAL; 3 agent sessions.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "419b38e4-3898-40fa-a1bf-0c55db794eb8",
+          "occurred_at_utc": "2026-11-18T05:57:52.906014+00:00",
+          "event_type": "QODER_TOOL_RESULT",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-05d6227e-7069-47d3-97b9-d56032d87614",
+          "correlation_id": "evt_00vua880452ipx6ulwn9",
+          "summary": "HISTORICAL_DRY_RUN tool result; proposal=none.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "65aae26a-d301-4d8c-affa-0dcb139f70a9",
+          "occurred_at_utc": "2026-11-18T05:57:43.696539+00:00",
+          "event_type": "QODER_TOOL_RESULT",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-05d6227e-7069-47d3-97b9-d56032d87614",
+          "correlation_id": "evt_00vua7qy0l0xsggtcjo9",
+          "summary": "HISTORICAL_DRY_RUN tool result; proposal=present.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "4d2d0a95-c08a-4c5b-a813-b589151f999a",
+          "occurred_at_utc": "2026-11-18T05:57:38.461280+00:00",
+          "event_type": "QODER_RUN_STARTED",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-05d6227e-7069-47d3-97b9-d56032d87614",
+          "correlation_id": null,
+          "summary": "Strategy directional-event-v2 started.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "e775138e-7ba4-4c8c-b30d-99ab2ecf8bd6",
+          "occurred_at_utc": "2026-11-18T05:56:46.364038+00:00",
+          "event_type": "AGENT_ERROR",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-b5802072-58a5-42b1-b935-5c7942ed8946",
+          "correlation_id": null,
+          "summary": "Recorded append-only ledger event.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "6f08606c-a2aa-4134-8a95-2572411eeb16",
+          "occurred_at_utc": "2026-11-18T05:56:40.718433+00:00",
+          "event_type": "QODER_RUN_STARTED",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-b5802072-58a5-42b1-b935-5c7942ed8946",
+          "correlation_id": null,
+          "summary": "Strategy directional-event-v2 started.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "718cbb65-c361-4a8d-8037-186cc5d60be1",
+          "occurred_at_utc": "2026-11-18T01:11:13.673296+00:00",
+          "event_type": "QODER_RUN_COMPLETED",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-83bc0a47-e238-4672-a5cc-42e8080180ce",
+          "correlation_id": null,
+          "summary": "Outcome NO_TRADE; 3 agent sessions.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "7beb3da0-dcef-416c-81f6-e38245a04630",
+          "occurred_at_utc": "2026-11-18T01:11:03.102117+00:00",
+          "event_type": "QODER_TOOL_RESULT",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-83bc0a47-e238-4672-a5cc-42e8080180ce",
+          "correlation_id": "evt_00vtkn17tshds5brlexj",
+          "summary": "CURRENT_MARKET_READ_ONLY tool result; proposal=none.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "4d1b0ab4-1c02-4ada-8f84-fde647e42e5e",
+          "occurred_at_utc": "2026-11-18T01:10:58.202467+00:00",
+          "event_type": "QODER_RUN_STARTED",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-83bc0a47-e238-4672-a5cc-42e8080180ce",
+          "correlation_id": null,
+          "summary": "Strategy momentum-v1 started.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "51e1f096-77e8-4515-afc5-19929fafff96",
+          "occurred_at_utc": "2026-11-18T01:07:12.710281+00:00",
+          "event_type": "QODER_TOOL_RESULT",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-d682f41c-fcef-4460-b2b0-2ff5ecc364c6",
+          "correlation_id": "evt_00vtkaqokwdfkkljahup",
+          "summary": "CURRENT_MARKET_READ_ONLY tool result; proposal=none.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "87070e6d-81ef-45a9-a2f8-cddbb1a8c053",
+          "occurred_at_utc": "2026-11-18T01:07:07.361297+00:00",
+          "event_type": "QODER_RUN_STARTED",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-d682f41c-fcef-4460-b2b0-2ff5ecc364c6",
+          "correlation_id": null,
+          "summary": "Strategy momentum-v1 started.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "6adecbcd-509b-4456-b9d8-7cdd98414a26",
+          "occurred_at_utc": "2026-11-17T15:54:45.560828+00:00",
+          "event_type": "QODER_RUN_COMPLETED",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-08ac0d92-8f55-475a-a348-6b5e50d72e66",
+          "correlation_id": null,
+          "summary": "Outcome NO_TRADE; 3 agent sessions.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "61c00531-0028-45fc-b3fe-12b5eb76f5eb",
+          "occurred_at_utc": "2026-11-17T15:54:35.048846+00:00",
+          "event_type": "QODER_TOOL_RESULT",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-08ac0d92-8f55-475a-a348-6b5e50d72e66",
+          "correlation_id": "evt_00vs700c3oqo013p9hgv",
+          "summary": "CURRENT_MARKET_READ_ONLY tool result; proposal=none.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "b63d672c-e6b1-4f03-8553-0e3bace4ca6c",
+          "occurred_at_utc": "2026-11-17T15:54:29.737737+00:00",
+          "event_type": "QODER_RUN_STARTED",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-08ac0d92-8f55-475a-a348-6b5e50d72e66",
+          "correlation_id": null,
+          "summary": "Strategy momentum-v1 started.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "456dba2b-e241-4930-83f9-afda48d15876",
+          "occurred_at_utc": "2026-11-17T15:54:07.506039+00:00",
+          "event_type": "QODER_RUN_COMPLETED",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-bc9eb9e3-8b3f-46f8-9f20-8f2eb94f541a",
+          "correlation_id": null,
+          "summary": "Outcome NO_TRADE; 3 agent sessions.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "411906d8-6cea-4c3c-a049-1896237f6f3a",
+          "occurred_at_utc": "2026-11-17T15:53:57.982394+00:00",
+          "event_type": "QODER_TOOL_RESULT",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-bc9eb9e3-8b3f-46f8-9f20-8f2eb94f541a",
+          "correlation_id": "evt_00vs6y278rzeonarkb4d",
+          "summary": "CURRENT_MARKET_READ_ONLY tool result; proposal=none.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "620c75d6-7939-4f43-abe3-153f62123f89",
+          "occurred_at_utc": "2026-11-17T15:53:54.632893+00:00",
+          "event_type": "QODER_RUN_STARTED",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-bc9eb9e3-8b3f-46f8-9f20-8f2eb94f541a",
+          "correlation_id": null,
+          "summary": "Strategy momentum-v1 started.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "830e7f8f-99ba-4fb3-8ade-6bbc66ba3314",
+          "occurred_at_utc": "2026-11-17T11:32:11.002457+00:00",
+          "event_type": "QODER_RUN_COMPLETED",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-5abed69d-8fbc-4342-a51f-e46814f3941c",
+          "correlation_id": null,
+          "summary": "Outcome NO_TRADE; 3 agent sessions.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "22a76f50-092d-4ebb-b3eb-de5cd558d537",
+          "occurred_at_utc": "2026-11-17T11:32:04.500954+00:00",
+          "event_type": "QODER_TOOL_RESULT",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-5abed69d-8fbc-4342-a51f-e46814f3941c",
+          "correlation_id": "evt_00vrjl1b88xkw56kol61",
+          "summary": "HISTORICAL_DRY_RUN tool result; proposal=none.",
+          "provenance": "RECORDED_LEDGER"
+        },
+        {
+          "event_id": "a28fa235-007d-497a-b1e1-d0906d30fee8",
+          "occurred_at_utc": "2026-11-17T11:31:59.737026+00:00",
+          "event_type": "QODER_RUN_STARTED",
+          "source": "qoder_readonly_runner",
+          "run_id": "qoder-5abed69d-8fbc-4342-a51f-e46814f3941c",
+          "correlation_id": null,
+          "summary": "Strategy momentum-v1 started.",
+          "provenance": "RECORDED_LEDGER"
+        }
+      ],
+      "notice": "Append-only local ledger summaries. Raw payloads are not exposed."
+    }
+  }
+}

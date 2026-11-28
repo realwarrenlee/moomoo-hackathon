@@ -17,8 +17,14 @@ data/
 evidence/private/
 
 # Throwaway capture/build directories and editable-install metadata.
-.tmp-*/
+.tmp-*
 *.egg-info/
 
 # Local clone of external reference repositories; not part of the product.
 /cloud-agents/
+
+# Machine-specific Qoder workspace and CLI/browser verification files.
+/backend/config/*.local.json
+/.playwright-cli/
+/output/
+/frontend/tsconfig.tsbuildinfo

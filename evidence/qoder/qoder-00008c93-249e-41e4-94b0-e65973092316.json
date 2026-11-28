@@ -1,0 +1,233 @@
+{
+  "schema_version": "1",
+  "run_id": "qoder-00008c93-249e-41e4-94b0-e65973092316",
+  "mode": "CURRENT_MARKET_READ_ONLY",
+  "strategy_version": "spy-directional",
+  "status": "COMPLETED",
+  "outcome": "POLICY_REJECTED",
+  "session_ids": {
+    "coordinator": "sess_00w3pf13z3fggwg2extm",
+    "researcher": "sess_00w3pf5f5bugwwgv6l3x",
+    "auditor": "sess_00w3pfhcldekgs39iylr"
+  },
+  "notice": "Current read-only Moomoo evidence captured during/after the regular session. No order was submitted, approved or filled.",
+  "data_collection": {
+    "mode": "post-close",
+    "provenance": "CURRENT_MARKET_READ_ONLY",
+    "collected_at_utc": "2026-11-20T21:20:07.227000+00:00",
+    "us_eastern_time": "2026-11-20T16:20:07.227000-05:00",
+    "quotes": [
+      {
+        "symbol": "SPY",
+        "price": "689.81",
+        "data_time_utc": "2026-11-20T21:00:00.396000+00:00",
+        "age_seconds": 1206.8,
+        "sec_status": "NORMAL",
+        "suspended": false,
+        "market_state": "AFTER_HOURS_BEGIN",
+        "regular_session_open": false,
+        "provenance": "LIVE_BROKER_READ"
+      },
+      {
+        "symbol": "SH",
+        "price": "35.93",
+        "data_time_utc": "2026-11-20T21:00:00+00:00",
+        "age_seconds": 1207.2,
+        "sec_status": "NORMAL",
+        "suspended": false,
+        "market_state": "AFTER_HOURS_BEGIN",
+        "regular_session_open": false,
+        "provenance": "LIVE_BROKER_READ"
+      }
+    ],
+    "account": {
+      "masked_id": "****0101",
+      "equity": "100277.454",
+      "cash": "89956.11",
+      "buying_power": "89956.11",
+      "day_start_equity": "99991.02",
+      "positions_count": 1,
+      "open_orders_count": 0,
+      "reconciled": true,
+      "unknown_orders": 0,
+      "as_of_utc": "2026-11-20T21:20:09.928468+00:00",
+      "age_seconds": 0.0,
+      "provenance": "LIVE_BROKER_READ"
+    },
+    "positions": [
+      {
+        "symbol": "SH",
+        "quantity": 288,
+        "market_value": "10321.344"
+      }
+    ],
+    "orders": {
+      "today_count": 1,
+      "history_count": 3,
+      "open_count": 0
+    },
+    "history": {
+      "path": "evidence\\current-market\\2026-11-20\\daily-bars.json",
+      "source": {
+        "provider": "Moomoo REST history-kline",
+        "endpoint": "/api/v1.0/quote/{code}/history-kline",
+        "arguments": {
+          "ktype": 2,
+          "autype": 1,
+          "extended_time": 0,
+          "num": 370
+        },
+        "fetched_at_utc": "2026-11-20T21:20:05.789835+00:00",
+        "last_completed_session": "20261120",
+        "note": "Read-only completed daily bars fetched from the documented Moomoo REST history-kline endpoint. No account identifiers or credentials are included."
+      },
+      "window": "post-close",
+      "today_session_et": "2026-11-20",
+      "last_completed_session": "2026-11-20",
+      "today_bar_available": true,
+      "expected_previous_session": "2026-11-19",
+      "bars_per_symbol": {
+        "SPY": 370,
+        "SH": 370
+      },
+      "fetch_age_hours": 0.0,
+      "complete": true
+    },
+    "validations": {
+      "account_verified_paper": true,
+      "account_reconciled": true,
+      "account_age_seconds": 0.0,
+      "regular_session_required": false,
+      "quotes_collected": 2,
+      "history_complete": true,
+      "order_writes_enabled": false
+    }
+  },
+  "research": {
+    "ok": true,
+    "mode": "CURRENT_MARKET_READ_ONLY",
+    "run_id": "qoder-00008c93-249e-41e4-94b0-e65973092316",
+    "snapshot": {
+      "strategy_version": "spy-directional",
+      "decision_time_utc": "2026-11-20T21:20:07.227000+00:00",
+      "data_as_of_utc": "2026-11-20T21:00:00+00:00",
+      "spy_session_date": "2026-11-20",
+      "spy_close": "689.81",
+      "spy_return_10d": "-0.0618531463776197146704021543",
+      "spy_sma50": "760.0294603819",
+      "spy_trend_pct": "-0.0923904454264392447256489932",
+      "spy_volatility_20d": "0.26263747524547204",
+      "market_state": "STRONG_BEARISH",
+      "direction": "BEARISH",
+      "target_symbol": "SH",
+      "target_effective_exposure": "-1",
+      "current_symbol": "SH",
+      "current_quantity": 288,
+      "action": "BUY",
+      "reentry_symbol": null,
+      "candidates": [
+        {
+          "symbol": "SPY",
+          "direction": 1,
+          "leverage": "1",
+          "effective_exposure": "1",
+          "close": "689.81",
+          "eligible": false,
+          "selected": false,
+          "reasons": [
+            "Instrument direction does not match the SPY signal"
+          ]
+        },
+        {
+          "symbol": "SH",
+          "direction": -1,
+          "leverage": "1",
+          "effective_exposure": "-1",
+          "close": "35.93",
+          "eligible": true,
+          "selected": true,
+          "reasons": []
+        }
+      ],
+      "selected_symbol": "SH",
+      "decision_reason": "Tier target rose; increase SH from 288 to 1116 shares.",
+      "no_trade_reason": null,
+      "target_exposure_fraction": "-0.40",
+      "exposure_tier": "STRONG",
+      "duration_exit": false
+    },
+    "proposal": {
+      "schema_version": "1",
+      "proposal_id": "spy-directional-risk-v3-2026-11-20-SH-BUY",
+      "run_id": "qoder-00008c93-249e-41e4-94b0-e65973092316",
+      "strategy_version": "spy-directional",
+      "decision_time_utc": "2026-11-20T21:20:07.227000Z",
+      "data_as_of_utc": "2026-11-20T21:00:00Z",
+      "symbol": "SH",
+      "action": "BUY",
+      "requested_quantity": 828,
+      "thesis": "SPY closed at 689.81 with a 10-session return of -6.19%, a 50-session SMA of 760.03 and 26.26% annualized volatility. The STRONG tier sets a target of -40% of equity in S&P 500 exposure; SH at 1x daily leverage expresses it with about 40% of equity in cash.",
+      "invalidation": "The tier is re-evaluated on every completed session: exit or reduce when the tier drops or the direction flips. Overnight gaps can move the position beyond the 2% daily drawdown brake.",
+      "evidence_ids": [
+        "bar:SPY:2026-11-20",
+        "bar:SH:20261120"
+      ],
+      "target_exposure_fraction": null
+    },
+    "notice": "Current read-only Moomoo evidence captured during the regular session; not an order, owner approval or fill."
+  },
+  "risk": {
+    "ok": true,
+    "mode": "CURRENT_MARKET_READ_ONLY",
+    "run_id": "qoder-00008c93-249e-41e4-94b0-e65973092316",
+    "risk_decision": {
+      "proposal_id": "spy-directional-risk-v3-2026-11-20-SH-BUY",
+      "policy_version": "risk-v3",
+      "decision": "REJECT",
+      "reasons": [
+        {
+          "rule_id": "R007",
+          "message": "Quote is stale (older than 300s)",
+          "details": {
+            "age_seconds": "1224.139033"
+          }
+        },
+        {
+          "rule_id": "R012",
+          "message": "Orders are limited to the regular exchange session",
+          "details": {}
+        },
+        {
+          "rule_id": "R010",
+          "message": "Order writes are disabled by control state",
+          "details": {
+            "writes_enabled": "False",
+            "kill_switch": "False",
+            "circuit_breaker": "False"
+          }
+        },
+        {
+          "rule_id": "R014",
+          "message": "This paper order requires an exact-order owner approval or a valid autonomous-policy authorization",
+          "details": {
+            "approval_record": "False",
+            "autonomous_authorization": "False"
+          }
+        }
+      ],
+      "approved_quantity": 0,
+      "account_snapshot_id": "mm-f08e28d075402ac61847",
+      "expires_at_utc": "2026-11-20T21:20:54.139033Z"
+    },
+    "evaluated_at_utc": "2026-11-20T21:20:24.139033+00:00",
+    "control_context": "Fresh read-only REST account and quote inputs with writes disabled; an APPROVE is not owner authorization.",
+    "notice": "An APPROVE result is a policy evaluation, never an order authorization."
+  },
+  "agent_summaries": {
+    "coordinator_ready": "READY qoder-00008c93-249e-41e4-94b0-e65973092316\n\nMode: CURRENT_MARKET_READ_ONLY\n\nBoundary confirmation:\n- Strategy allowlist: spy-directional\n- Selected strategy: spy-directional\n- Scope: read-only observation only; no tools, no credentials, no account identifiers, no web or order tools\n- Outcome: NO_TRADE preserved\n- This run is not an order, fill, owner approval or live-account claim, and nothing will be placed or discussed as an order",
+    "researcher": "**Mode: CURRENT_MARKET_READ_ONLY** — run_id `qoder-00008c93-249e-41e4-94b0-e65973092316`, strategy `spy-directional`\n\n**SPY snapshot** (decided 2026-11-20T21:20:07.227Z, data as of 2026-11-20T21:00:00Z, session 2026-11-20)\n- Close: 689.81\n- Momentum — 10-session return: −0.0619 (−6.19%)\n- Trend — 50-session SMA: 760.0295; price is −0.0924 (−9.24%) below it\n- Volatility — 20-session annualized: 0.2626 (26.26%)\n- Market state: STRONG_BEARISH; direction: BEARISH\n\n**Target / holding / action**\n- Target symbol: SH (1x inverse, effective exposure −1); tier STRONG, target exposure fraction −0.40\n- Current holding: SH, 288 shares\n- Action: BUY — decision reason: \"Tier target rose; increase SH from 288 to 1116 shares.\"\n- no_trade_reason: null; duration_exit: false; reentry_symbol: null\n\n**Proposal** (not an order)\n- proposal_id: `spy-directional-risk-v3-2026-11-20-SH-BUY`, BUY 828 SH\n- Thesis: SPY at 689.81, 10-session return −6.19%, SMA 760.03, 26.26% vol; STRONG tier → −40% S&P 500 exposure via 1x inverse SH, ~40% of equity in cash.\n- Invalidation: tier re-evaluated each completed session; exit/reduce on tier drop or direction flip; overnight gaps can exceed the 2% daily drawdown brake.\n- evidence_ids: `bar:SPY:2026-11-20`, `bar:SH:20261120`\n\nNo HOLD, CASH, or NO_TRADE state appears in this artifact (action is BUY; no_trade_reason null). Notice: current read-only evidence captured during the regular session — not an order, owner approval, or fill. I cannot evaluate risk, approve, or execute trades, and have no broker or credential access.",
+    "auditor": "**Deterministic decision: REJECT** (policy `risk-v3`, approved_quantity 0)\n\nRule IDs triggered:\n- R007 — quote stale, age 1224.1s (>300s)\n- R012 — orders limited to regular exchange session\n- R010 — writes disabled by control state\n- R014 — no exact-order owner approval / autonomous authorization\n\n**Strongest counterargument** (against the proposal as written): the thesis is a directional de-risking shift into an inverse-leveraged instrument against an S&P drawdown, but it is expressed as the wrong instrument/quantity for the stated intent — SH is 1x *inverse* daily S&P exposure, so a ~40% SH allocation produces *short* S&P exposure, not \"S&P 500 exposure with 40% cash.\" The stated target is additionally unreconciled: `target_exposure_fraction` is null while 828 shares is hard-coded.\n\n**Downside risk:** daily-reset inverse product drift in a choppy, high-vol tape (reported 26.26% annualized) causes path-dependent decay; an unfavorable overnight gap can overshoot the 2% daily drawdown brake before any exit executes.\n\n**Invalidation risk:** the tier is only re-evaluated on completed sessions, so an intraday direction/tier flip or gap leaves the position unhedged until the next session; a tier-drop/regime-flip exit could trigger on a stale or already-invalidated signal.\n\n**Evidence inconsistency to flag:** `evidence_ids` mixes formats — `bar:SPY:2026-11-20` vs `bar:SH:20261120` — and the SH daily bar carries no session/time component, so its freshness window can't be verified from the artifact.\n\nProse cannot override the gate: the outcome is REJECT with approved_quantity 0, and per `control_context` even an APPROVE would not constitute owner authorization or an order instruction.",
+    "coordinator_final": "Run closed: qoder-00008c93-249e-41e4-94b0-e65973092316 (CURRENT_MARKET_READ_ONLY)\n\nDeterministic outcome\n- Outcome: POLICY_REJECTED; risk decision REJECT (policy risk-v3); approved_quantity 0; NO_TRADE preserved.\n- Proposed (not executed): BUY 828 SH, proposal_id spy-directional-risk-v3-2026-11-20-SH-BUY, decision_time 2026-11-20T21:20:07.227Z.\n- Gating rule IDs:\n  - R007 — quote stale, age 1224.1s (>300s)\n  - R012 — orders limited to regular exchange session\n  - R010 — writes disabled by control state (writes_enabled False; kill switch False; circuit breaker False)\n  - R014 — no exact-order owner approval / autonomous authorization\n- Proposal expired at 2026-11-20T21:20:54.139Z.\n\nLimitations\n- No order was created, approved, authorized or executed; no fill exists.\n- This run is not an owner approval or a live-account claim; it carries no broker or account state assertion.\n- SH is 1x inverse daily S&P exposure — the thesis was internally inconsistent (a ~40% SH allocation implies short S&P exposure, not \"S&P exposure plus 40% cash\"), and target_exposure_fraction was null while quantity was hard-coded.\n- Evidence IDs are format-inconsistent (bar:SPY:2026-11-20 vs bar:SH:20261120); the SH bar has no session/time component, so its freshness cannot be verified from the artifact.\n- Only the sanitized artifact was used; no tools, credentials, account identifiers, repo files, web or order tools were accessed."
+  },
+  "completed_at_utc": "2026-11-20T21:20:32.368555+00:00"
+}

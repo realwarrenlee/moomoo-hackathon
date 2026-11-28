@@ -33,7 +33,7 @@ from scripts.qoder_readonly_run import (
 )
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_CONFIG = ROOT / "backend" / "config" / "current_market.json"
+DEFAULT_CONFIG = ROOT / "backend" / "config" / "current_market.local.json"
 NY = ZoneInfo("America/New_York")
 
 

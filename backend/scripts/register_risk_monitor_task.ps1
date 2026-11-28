@@ -17,7 +17,8 @@ $action = New-ScheduledTaskAction `
 # Two UTC triggers per window cover both US DST offsets. The Python entry
 # point selects the due window from the America/New_York wall clock and
 # skips triggers whose window is not due.
-# 09:45 ET reconcile, 12:00 ET midday, 15:45 ET pre-close.
+# 09:45 ET reconcile, 12:00 ET midday, 15:45 ET regular pre-close,
+# and 12:45 ET for the configured 13:00 shortened-session close.
 $edtReconcile = New-ScheduledTaskTrigger -Daily -At ([datetime]::Today.AddHours(13).AddMinutes(45))
 $edtReconcile.StartBoundary = "${TodayUtc}T13:45:00Z"
 $estReconcile = New-ScheduledTaskTrigger -Daily -At ([datetime]::Today.AddHours(14).AddMinutes(45))
@@ -31,7 +32,12 @@ $edtPreClose.StartBoundary = "${TodayUtc}T19:45:00Z"
 $estPreClose = New-ScheduledTaskTrigger -Daily -At ([datetime]::Today.AddHours(20).AddMinutes(45))
 $estPreClose.StartBoundary = "${TodayUtc}T20:45:00Z"
 
-$triggers = @($edtReconcile, $estReconcile, $edtMidday, $estMidday, $edtPreClose, $estPreClose)
+$edtEarlyClose = New-ScheduledTaskTrigger -Daily -At ([datetime]::Today.AddHours(16).AddMinutes(45))
+$edtEarlyClose.StartBoundary = "${TodayUtc}T16:45:00Z"
+$estEarlyClose = New-ScheduledTaskTrigger -Daily -At ([datetime]::Today.AddHours(17).AddMinutes(45))
+$estEarlyClose.StartBoundary = "${TodayUtc}T17:45:00Z"
+
+$triggers = @($edtReconcile, $estReconcile, $edtMidday, $estMidday, $edtPreClose, $estPreClose, $edtEarlyClose, $estEarlyClose)
 if ($ValidationDelayMinutes -gt 0) {
     $validation = New-ScheduledTaskTrigger -Once -At ((Get-Date).AddMinutes($ValidationDelayMinutes))
     $triggers += $validation
@@ -59,7 +65,7 @@ Register-ScheduledTask `
     -Trigger $triggers `
     -Settings $settings `
     -Principal $principal `
-    -Description "MooTrade daily risk monitor. Read-only broker checks at 09:45 (reconcile), 12:00 (midday) and 15:45 (pre-close) ET. Never submits, cancels or liquidates; engages the persistent kill switch on the daily-drawdown threshold and unresolved ambiguous submissions." `
+    -Description "MooTrade read-only risk monitor: 09:45 reconcile, 12:00 midday, 15:45 regular pre-close or 12:45 for configured 13:00 closes (ET). Never submits, cancels or liquidates." `
     -Force | Out-Null
 
 $task = Get-ScheduledTask -TaskName $TaskName

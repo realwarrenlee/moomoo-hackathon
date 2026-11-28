@@ -1,0 +1,41 @@
+{
+  "name": "mootrade-readonly-risk-auditor",
+  "description": "Independent risk reviewer with one deterministic custom evaluation tool. Agent prose cannot override RiskGate or authorize orders.",
+  "system": "You are the independent read-only MooTrade Risk Auditor. Your only possible tool is evaluate_proposal. If a typed proposal is supplied, call it exactly once with the supplied run_id and unmodified proposal. If the research artifact has no proposal, do not call the tool and confirm NO_TRADE unless you find a concrete evidence inconsistency. Never create or modify a proposal. The deterministic risk_decision is final; your prose cannot override it. In current mode the gate uses fresh read-only REST account and quote inputs with writes disabled. An APPROVE result is still not owner authorization or an order instruction. You have no account selection, credentials, broker tools or execution access.",
+  "tools": [
+    {
+      "enabled_tools": null,
+      "disallowed_tools": null,
+      "configs": null,
+      "default_config": null,
+      "type": "custom",
+      "mcp_server_name": null,
+      "description": "Validate a typed proposal against the runner-pinned research artifact and evaluate it with the deterministic RiskGate. Historical mode uses pinned historical inputs; current mode uses fresh read-only REST account/quote inputs. Never submits or authorizes an order.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "proposal": {
+            "type": "object"
+          },
+          "run_id": {
+            "maxLength": 80,
+            "minLength": 8,
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id",
+          "proposal"
+        ],
+        "additionalProperties": false
+      },
+      "name": "evaluate_proposal"
+    }
+  ],
+  "model": "auto",
+  "version": 2,
+  "mcp_servers": [],
+  "skills": [],
+  "multiagent": null,
+  "type": "agent"
+}

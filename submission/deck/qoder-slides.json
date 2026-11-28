@@ -1,0 +1,128 @@
+{
+  "slides": [
+    {
+      "title": "Read-only architecture keeps reasoning, approval and execution separate",
+      "bullets": [
+        "Python local orchestration and SQLite ledger; Qoder agents remain read-only.",
+        "Risk gate, idempotency, exact-account lock, kill switch and UNKNOWN reconciliation.",
+        "No slide or agent grants trading authority."
+      ],
+      "notes": "Architecture summary from sanitized design evidence. Sources are logical sanitized evidence identifiers, not live resources; no live-account claim.",
+      "sources": [
+        "sanitized-evidence/architecture/overview",
+        "sanitized-evidence/architecture/read-only-boundaries",
+        "sanitized-evidence/risk/controls"
+      ]
+    },
+    {
+      "title": "Qoder contributed genuine read-only reasoning, not an order",
+      "bullets": [
+        "Three Qoder agents stayed read-only throughout.",
+        "Genuine run qoder-e941874f-cf97-4cce-a479-f238d767ba14 reviewed completed 19-Nov bars: -2.3369% SPY 10-day return, WEAK bearish, 288 SH proposal.",
+        "Read-only post-close gate rejected the proposal; no order came from Qoder."
+      ],
+      "notes": "Historical-bar review, read-only/mock provenance. Rejection shows the gate prevented proposal-to-order conversion.",
+      "sources": [
+        "sanitized-evidence/qoder/qoder-e941874f-cf97-4cce-a479-f238d767ba14/review",
+        "sanitized-evidence/qoder/post-close-gate/2026-11-19"
+      ]
+    },
+    {
+      "title": "Deterministic SPY-directional risk-v3 selects CASH or one 1x position",
+      "bullets": [
+        "10-day absolute return: <1.5% CASH; 1.5-3% 10%; 3-5% 25% or 40% with SMA50 confirmation; >=5% 40%.",
+        "20-day annualized volatility >40% forces CASH; one position at 1x.",
+        "Fresh quote <=300s; account <=60s; $5 buffer; 2% daily drawdown blocks new buying."
+      ],
+      "notes": "Strategy/backtest description only. The retired 5% sizing run is historical and not current strategy performance.",
+      "sources": [
+        "sanitized-evidence/strategy/risk-v3/spec",
+        "sanitized-evidence/strategy/risk-v3/sizing-table"
+      ]
+    },
+    {
+      "title": "Layered risk controls block stale, duplicate or unsafe orders",
+      "bullets": [
+        "Risk gate checks quote freshness, account age, $5 buffer and 2% daily drawdown.",
+        "SQLite ledger, idempotency and exact-account lock prevent duplicate or mis-scoped orders.",
+        "Kill switch and UNKNOWN reconciliation stop blind resubmission."
+      ],
+      "notes": "Control evidence from design and regression tests; this is not a live-account guarantee.",
+      "sources": [
+        "sanitized-evidence/risk/gate",
+        "sanitized-evidence/ledger/idempotency-lock",
+        "sanitized-evidence/risk-monitor/reconciliation"
+      ]
+    },
+    {
+      "title": "Acknowledgement is not a fill; both are separately evidenced",
+      "bullets": [
+        "20-Nov 14:35Z executor recomputed and APPROVED, then ACKNOWLEDGED BUY 288 SH order 3120451.",
+        "Separate sanitized broker read at 14:43:38Z confirmed FILLED, average $34.84; fill updated 14:35:21Z.",
+        "Read-only observations at that read: equity $99,992.91; cash $89,956.11."
+      ],
+      "notes": "Real-paper broker provenance. ACK and FILL are separate events; the observations are not live-account or strategy P&L claims.",
+      "sources": [
+        "sanitized-evidence/executor/2026-11-20T14:35Z/order-3120451",
+        "sanitized-evidence/broker-read/2026-11-20T14:43:38Z",
+        "sanitized-evidence/risk-monitor/2026-11-20T14:45Z"
+      ]
+    },
+    {
+      "title": "UNKNOWN incident was blocked, not blindly retried",
+      "bullets": [
+        "23-Nov ambiguous submission set UNKNOWN and blocked subsequent submissions.",
+        "No blind retry; owner-gated read-only re-verification followed.",
+        "REJECTED resolution recorded 27-Nov."
+      ],
+      "notes": "Real-paper operational incident evidence. Resolution does not create a fill, order or forward edge.",
+      "sources": [
+        "sanitized-evidence/incident/2026-11-23/UNKNOWN",
+        "sanitized-evidence/incident/2026-11-23/no-blind-retry",
+        "sanitized-evidence/resolution/2026-11-27/REJECTED"
+      ]
+    },
+    {
+      "title": "Evidence shows controls, not strategy edge or returns",
+      "bullets": [
+        "Only one recorded SH paper fill; no strategy exit or completed strategy round trip.",
+        "No forward edge or return demonstrated beyond recorded evidence.",
+        "Historical retired 5% sizing run: -0.40% vs SPY +15.47%; not current strategy performance."
+      ],
+      "notes": "Mix of real-paper fill evidence and historical retired sanity run. QQQ diagnostic round trip is connectivity evidence only.",
+      "sources": [
+        "sanitized-evidence/broker-read/2026-11-20T14:43:38Z",
+        "sanitized-evidence/backtest/retired-5pct-sizing",
+        "sanitized-evidence/results/limitations"
+      ]
+    },
+    {
+      "title": "Reusable read-only assets support audit and regression",
+      "bullets": [
+        "Six-page read-only dashboard.",
+        "Existing genuine tests: 577 backend + 19 frontend; final suite will be rerun.",
+        "Cleanup regressions cover cap <= min(40% equity, $40k initial-assets cap) and shortened-session monitor."
+      ],
+      "notes": "No custom Qoder skill exists. Reuse is dashboard, evidence and test regression, not trading authority.",
+      "sources": [
+        "sanitized-evidence/dashboard/six-page-readonly",
+        "sanitized-evidence/tests/existing-577-backend-19-frontend",
+        "sanitized-evidence/cleanup/regression-cap-monitor"
+      ]
+    },
+    {
+      "title": "Conclusion: MooTrade remains paper-only NO_TRADE; controls shown, edge not shown",
+      "bullets": [
+        "Python submits only with exact supervised approval or unexpired autonomous pin, expiring 2026-11-27 18:00Z; Qoder agents stay read-only.",
+        "Separate ACK and FILL evidence is operational, not proof of strategy edge.",
+        "Preserve NO_TRADE; no live-account, fill, owner-approval or return claim beyond evidence."
+      ],
+      "notes": "Closing summary for a read-only coordinator session. This presentation is not an order, fill, owner approval or live-account claim.",
+      "sources": [
+        "sanitized-evidence/summary/read-only-run",
+        "sanitized-evidence/autonomy-pin/expires-2026-11-27T18:00Z",
+        "sanitized-evidence/evidence-index"
+      ]
+    }
+  ]
+}

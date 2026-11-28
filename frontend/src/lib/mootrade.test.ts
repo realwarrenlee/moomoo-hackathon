@@ -116,7 +116,7 @@ test("risk rules and decisions use human labels", () => {
   assert.equal(riskDecisionLabel(null), "Not evaluated")
 })
 
-test("current rule catalogue is v2-only while historical rule labels remain readable", () => {
+test("current rule catalogue is v3-only while historical rule labels remain readable", () => {
   assert.equal(RISK_RULES.R004, undefined)
   assert.equal(RISK_RULES.R005, undefined)
   assert.equal(ruleLabel("R004"), "Single-position exposure")
@@ -124,6 +124,7 @@ test("current rule catalogue is v2-only while historical rule labels remain read
   assert.equal(ruleLabel("R016"), "Minimum exposure floor")
   assert.equal(ruleLabel("R017"), "Maximum effective exposure")
   assert.equal(ruleLabel("R018"), "Declared target consistency")
+  assert.equal(ruleLabel("R019"), "Competition concentration cap")
 })
 
 test("risk page copy separates supervised permission from research and historical pins", () => {
