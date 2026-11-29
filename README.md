@@ -35,42 +35,27 @@ Account day-start equity and SPY closes use different observation schedules. The
 
 ## Dashboard
 
-These screenshots use **1440 × 900 (16:10 laptop format)** and the connected read-only backend, rather than the recorded-demo server. Agent and audit pages show saved run and ledger evidence. The account connection status at capture time is documented below; unavailable values remain visibly unavailable.
+These screenshots use the connected read-only backend, rather than the recorded-demo server. Agent and audit pages show saved run and ledger evidence. The account connection status at capture time is documented below; unavailable values remain visibly unavailable.
 
-<details>
-<summary><strong>Overview — account, latest decision and execution eligibility</strong></summary>
+### Overview — account, latest decision and execution eligibility
 
 ![Overview from the connected read-only API](submission/screenshots/dashboard.png)
 
-</details>
-
-<details>
-<summary><strong>Agent Activity — Qoder review and deterministic decision evidence</strong></summary>
+### Agent Activity — Qoder review and deterministic decision evidence
 
 ![Agent Activity and decision timeline](submission/screenshots/agents.png)
 
-</details>
-
-<details>
-<summary><strong>Portfolio & Orders — broker holdings and order history</strong></summary>
+### Portfolio & Orders — broker holdings and order history
 
 ![Portfolio and Orders with explicit account availability](submission/screenshots/portfolio.png)
 
-</details>
-
-<details>
-<summary><strong>Risk Centre — policy limits and execution controls</strong></summary>
+### Risk Centre — policy limits and execution controls
 
 ![Risk Centre with risk-v3 limits and activation status](submission/screenshots/risk.png)
 
-</details>
-
-<details>
-<summary><strong>Audit Log — append-only order and control events</strong></summary>
+### Audit Log — append-only order and control events
 
 ![Audit Log with recorded lifecycle events](submission/screenshots/audit.png)
-
-</details>
 
 **Connection check, 28 November 2026:** the authenticated Moomoo read-only API responds and quotes are accessible, but its simulated-account list currently omits the pinned competition account. The account lock therefore rejects account/position reads. The owner reports the account is still visible in Moomoo. Read-only reauthorisation completed, but the broker still omits it; the existing execution client’s separate read-only account check also fails. Historical account observations above are not a substitute for a successful current account read. See [connection evidence](docs/evidence.md#28-november-2026--connected-dashboard-and-readme).
 
@@ -89,7 +74,7 @@ An acknowledgement is never treated as a fill. Abstention and failure handling a
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
     M[Completed daily bars] --> S[Python signal and sizing]
     S --> Q[Qoder coordinator / researcher / auditor]
     Q --> G{Deterministic risk gate}
